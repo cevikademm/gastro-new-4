@@ -141,3 +141,28 @@ describe('searchProducts — Türkçe sorgu (ürün verisi Almanca/NL/EN)', () =
     expect(searchProducts(products, 'xyzqqq').items).toHaveLength(0);
   });
 });
+
+describe('ürün kodu araması', () => {
+  const all = productsData as Array<{ id: string; code?: string; name: string }>;
+  it('CombiSteel kodu ayırıcılı/ayırıcısız birebir bulunur ve ilk sırada gelir', () => {
+    for (const q of ['7452.0076', '7452 0076', '74520076', ' 7452.0076 ']) {
+      const r = searchProducts(all, q);
+      expect(r.items[0]?.id).toBe('combisteel-1797');
+      expect(r.partial).toBe(false);
+    }
+  });
+  it('kod öneki aynı serideki ürünleri listeler', () => {
+    const r = searchProducts(all, '7452.00');
+    expect(r.items.length).toBeGreaterThan(1);
+    expect(r.items.every((p) => (p.code || '').startsWith('7452.00'))).toBe(true);
+  });
+  it('HENDI kodu bulunur', () => {
+    const r = searchProducts(all, '111420');
+    expect(r.items[0]?.id).toBe('handi-111420');
+  });
+  it('ölçü içeren metin araması kod moduna girmez', () => {
+    const r = searchProducts(all, '1000 mm');
+    expect(r.items.some((p) => !String(p.id).startsWith('1000'))).toBe(true);
+  });
+});
+

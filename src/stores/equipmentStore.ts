@@ -28,6 +28,8 @@ export interface EquipmentItem {
   kw: number;
   price: number;
   line: string;
+  /** Üretici ürün kodu (CombiSteel: '7452.0076'). Diamond/HENDI'de kod id'nin kendisidir. */
+  code?: string;
 }
 
 // Kategori listesi ürün verisinden bağımsız bir modülde (bkz. equipmentCategories.ts):

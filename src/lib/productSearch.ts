@@ -24,6 +24,8 @@ export interface SearchableProduct {
   brand?: string;
   sub?: string;
   fam?: string;
+  /** Üretici ürün kodu (ör. CombiSteel '7452.0076'). */
+  code?: string;
 }
 
 export interface ProductSearchResult<T> {
@@ -56,6 +58,29 @@ export function normalizeText(input: string): string {
     .replace(/[\u0300-\u036f]/g, '') // NFD sonrası aksan işaretleri
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
+}
+
+/** Kod karşılaştırması için: küçük harf, yalnız harf+rakam ("7452.0076" → "74520076"). */
+export function compactCode(input: string): string {
+  return normalizeText(input).replace(/\s+/g, '');
+}
+
+const codeCache = new WeakMap<object, string[]>();
+
+/** Ürünün kod biçimleri: üretici kodu + id + id'nin marka öneki atılmış hali ("handi-111420" → "111420"). */
+function codesOf(item: SearchableProduct): string[] {
+  const cached = codeCache.get(item);
+  if (cached) return cached;
+  const out = new Set<string>();
+  if (item.code) out.add(compactCode(item.code));
+  if (item.id) {
+    out.add(compactCode(item.id));
+    const m = /^(?:handi|hendi)-(.+)$/i.exec(item.id); // HENDI id'sindeki sayı gerçek ürün kodudur (CombiSteel'deki değil)
+    if (m) out.add(compactCode(m[1]));
+  }
+  const list = [...out].filter(Boolean);
+  codeCache.set(item, list);
+  return list;
 }
 
 /** Sorguyu tekrarsız kelimelere böler. Boş/boşluk sorgu → boş dizi. */
@@ -165,7 +190,7 @@ function haystackOf(item: SearchableProduct): string {
   const cached = haystacks.get(item);
   if (cached !== undefined) return cached;
   const text = normalizeText(
-    [item.name, item.id, item.desc, item.brand, item.sub, item.fam].filter(Boolean).join(' '),
+    [item.name, item.id, item.code, item.desc, item.brand, item.sub, item.fam].filter(Boolean).join(' '),
   );
   haystacks.set(item, text);
   return text;
@@ -181,6 +206,26 @@ export function searchProducts<T extends SearchableProduct>(
 ): ProductSearchResult<T> {
   const tokens = tokenizeQuery(query);
   if (tokens.length === 0) return { items, partial: false, terms: [] };
+
+  // 0) ÜRÜN KODU: "7452.0076", "7452 0076", "74520076", "015-25D/6" gibi
+  // rakam içeren sorgular ayırıcılar atılarak ürün kodu/id ile BİREBİR (önce)
+  // ya da başlangıç eşleşmesiyle aranır. Eskiden kod "7452" ve "0076" diye iki
+  // kelimeye bölünüyor, alakasız ürünler dönüyordu; CombiSteel kodları ise
+  // aramada hiç yoktu.
+  const qCode = compactCode(query);
+  const looksLikeCode = !/\s/.test(query.trim()) || tokens.every((tk) => /\d/.test(tk));
+  if (looksLikeCode && qCode.length >= 4 && /\d/.test(qCode)) {
+    const exact: T[] = [];
+    const prefix: T[] = [];
+    for (let i = 0; i < items.length; i++) {
+      const codes = codesOf(items[i]);
+      if (codes.some((c) => c === qCode)) exact.push(items[i]);
+      else if (codes.some((c) => c.startsWith(qCode))) prefix.push(items[i]);
+    }
+    if (exact.length > 0 || prefix.length > 0) {
+      return { items: [...exact, ...prefix], partial: false, terms: tokens };
+    }
+  }
 
   const hays = items.map((item) => haystackOf(item));
 
