@@ -1,30 +1,33 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { useLocalePath } from '../../../lib/useLocalePath';
 
 interface CategoryBubblesProps {
   onSelectConcept?: (conceptId: string) => void;
 }
 
-// cat = taksonomi üst kategorisi, sub = alt-grup id'si (categoryTaxonomy).
-// Mağaza /magaza?cat=<cat>&sub=<sub> ile eşleşir.
+// path = Almanca kategori sayfası (src/content/seo/categoryTree.de.ts → App.tsx rotaları).
+// Eskiden /magaza?cat=&sub= idi; o parametreler mağazada karşılık bulmuyordu (link boşa düşüyordu).
+// cat/sub yalnız onSelectConcept geri çağrısı için tutuluyor.
 // nameKey/dealKey → i18n; hook kuralları gereği modül seviyesinde t() çağrılmaz.
 const CATEGORIES = [
-  { id: "ovens",      cat: "cooking",     sub: "oefen",         nameKey: "landing.categoryBubbles.ovens.name",      dealKey: "landing.categoryBubbles.ovens.deal",      image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13294601/conversions/SBET-XC-22-big.jpg" },
-  { id: "cooling",    cat: "cooling",                            nameKey: "landing.categoryBubbles.cooling.name",    dealKey: "landing.categoryBubbles.cooling.deal",    image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13299465/conversions/002CA1-2-PM_-_-_-big.jpg" },
-  { id: "mixers",     cat: "pizza_pasta", sub: "teigkneter",    nameKey: "landing.categoryBubbles.mixers.name",     dealKey: "landing.categoryBubbles.mixers.deal",     image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13226644/conversions/001-PSB2-big.jpg" },
-  { id: "dishwash",   cat: "dishwash",                           nameKey: "landing.categoryBubbles.dishwash.name",   dealKey: "landing.categoryBubbles.dishwash.deal",   image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13242446/conversions/001-DCR49-6-AC-RC-big.jpg" },
-  { id: "ice_makers", cat: "cooling",     sub: "eiswuerfel",    nameKey: "landing.categoryBubbles.ice_makers.name", dealKey: "landing.categoryBubbles.ice_makers.deal", image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13260189/conversions/001-ICE300MA-big.jpg" },
-  { id: "displays",   cat: "cooling",     sub: "vitrinen",      nameKey: "landing.categoryBubbles.displays.name",   dealKey: "landing.categoryBubbles.displays.deal",   image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13261135/conversions/001-AD2N-H2G-R2-big.jpg" },
-  { id: "pizza",      cat: "pizza_pasta",                        nameKey: "landing.categoryBubbles.pizza.name",      dealKey: "landing.categoryBubbles.pizza.deal",      image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13277133/conversions/001-LFD-18L-LX-big.jpg" },
-  { id: "combi",      cat: "cooking",     sub: "kombidaempfer", nameKey: "landing.categoryBubbles.combi.name",      dealKey: "landing.categoryBubbles.combi.deal",      image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13294601/conversions/SBET-XC-22-big.jpg" },
-  { id: "cooltables", cat: "cooling",     sub: "kuehltische",   nameKey: "landing.categoryBubbles.cooltables.name", dealKey: "landing.categoryBubbles.cooltables.deal", image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13299465/conversions/002CA1-2-PM_-_-_-big.jpg" },
-  { id: "fryers",     cat: "cooking",     sub: "friteusen",     nameKey: "landing.categoryBubbles.fryers.name",     dealKey: "landing.categoryBubbles.fryers.deal",     image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13239858/conversions/001-E22-F23CFSA4-AC-big.jpg" },
+  { id: "ovens",      path: "/kochgeraete/heissluftoefen", cat: "cooking",     sub: "oefen",         nameKey: "landing.categoryBubbles.ovens.name",      dealKey: "landing.categoryBubbles.ovens.deal",      image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13294601/conversions/SBET-XC-22-big.jpg" },
+  { id: "cooling",    path: "/kuehlung", cat: "cooling",                            nameKey: "landing.categoryBubbles.cooling.name",    dealKey: "landing.categoryBubbles.cooling.deal",    image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13276805/conversions/001-AD1N-H-R2-big.jpg" },
+  { id: "mixers",     path: "/pizza-und-teig/teigknetmaschinen", cat: "pizza_pasta", sub: "teigkneter",    nameKey: "landing.categoryBubbles.mixers.name",     dealKey: "landing.categoryBubbles.mixers.deal",     image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13226644/conversions/001-PSB2-big.jpg" },
+  { id: "dishwash",   path: "/spueltechnik", cat: "dishwash",                           nameKey: "landing.categoryBubbles.dishwash.name",   dealKey: "landing.categoryBubbles.dishwash.deal",   image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13242446/conversions/001-DCR49-6-AC-RC-big.jpg" },
+  { id: "ice_makers", path: "/kuehlung/eiswuerfelbereiter", cat: "cooling",     sub: "eiswuerfel",    nameKey: "landing.categoryBubbles.ice_makers.name", dealKey: "landing.categoryBubbles.ice_makers.deal", image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13260189/conversions/001-ICE300MA-big.jpg" },
+  { id: "displays",   path: "/kuehlung/kuehlvitrinen", cat: "cooling",     sub: "vitrinen",      nameKey: "landing.categoryBubbles.displays.name",   dealKey: "landing.categoryBubbles.displays.deal",   image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13261135/conversions/001-AD2N-H2G-R2-big.jpg" },
+  { id: "pizza",      path: "/pizza-und-teig", cat: "pizza_pasta",                        nameKey: "landing.categoryBubbles.pizza.name",      dealKey: "landing.categoryBubbles.pizza.deal",      image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13277133/conversions/001-LFD-18L-LX-big.jpg" },
+  { id: "combi",      path: "/kochgeraete/kombidaempfer", cat: "cooking",     sub: "kombidaempfer", nameKey: "landing.categoryBubbles.combi.name",      dealKey: "landing.categoryBubbles.combi.deal",      image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13294601/conversions/SBET-XC-22-big.jpg" },
+  { id: "cooltables", path: "/kuehlung/kuehltische", cat: "cooling",     sub: "kuehltische",   nameKey: "landing.categoryBubbles.cooltables.name", dealKey: "landing.categoryBubbles.cooltables.deal", image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13270933/conversions/001-BMIV15-R2-big.jpg" },
+  { id: "fryers",     path: "/kochgeraete/fritteusen", cat: "cooking",     sub: "friteusen",     nameKey: "landing.categoryBubbles.fryers.name",     dealKey: "landing.categoryBubbles.fryers.deal",     image: "https://diamond-eu-prod.s3.eu-central-1.amazonaws.com/media/13239858/conversions/001-E22-F23CFSA4-AC-big.jpg" },
 ];
 
 export function CategoryBubbles({ onSelectConcept }: CategoryBubblesProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const lp = useLocalePath();
   return (
     <section className="relative z-20 w-full max-w-[100vw] overflow-hidden bg-white border-b border-slate-200 shadow-[0_8px_22px_-22px_rgba(15,36,64,0.45)]">
       <div className="lp-container py-3">
@@ -35,7 +38,7 @@ export function CategoryBubbles({ onSelectConcept }: CategoryBubblesProps) {
               return (
               <motion.button
                 key={`${cat.id}-${index}`}
-                onClick={() => { onSelectConcept?.(cat.id); navigate(cat.sub ? `/magaza?cat=${cat.cat}&sub=${cat.sub}` : `/magaza?cat=${cat.cat}`); }}
+                onClick={() => { onSelectConcept?.(cat.id); navigate(lp(cat.path)); }}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.03, duration: 0.24, ease: "easeOut" }}
