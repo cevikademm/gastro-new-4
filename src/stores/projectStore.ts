@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { debouncedSyncProjects, loadProjects } from '../lib/gastroSync';
+import { debouncedSyncProjects, loadProjects, getSyncUserId } from '../lib/gastroSync';
+import { useAuthStore } from './authStore';
 
 export interface ProductItem {
   id: string;
@@ -46,6 +47,8 @@ export interface ActivityItem {
 }
 
 interface ProjectState {
+  /** Bu yerel verinin sahibi (auth user id veya 'anonymous'). Başka kullanıcıya ASLA taşınmaz. */
+  ownerId: string | null;
   projects: Project[];
   selectedProject: Project | null;
   activities: ActivityItem[];
@@ -107,7 +110,11 @@ const sampleProducts: ProductItem[] = [
   },
 ];
 
-const initialProjects: Project[] = [
+/** Eski demo projelerin id'leri — artık kimseye gösterilmez (eskiden her yeni hesapta görünüyordu). */
+const DEMO_PROJECT_IDS = new Set(['1', '2', '3']);
+
+const initialProjects: Project[] = [];
+const LEGACY_DEMO_PROJECTS: Project[] = [
   {
     id: '1',
     name: 'The Grand Bistro - L3',
@@ -161,7 +168,8 @@ const initialProjects: Project[] = [
   },
 ];
 
-const initialActivities: ActivityItem[] = [
+const initialActivities: ActivityItem[] = [];
+const LEGACY_DEMO_ACTIVITIES: ActivityItem[] = [
   { id: '1', title: 'bomExported', desc: 'The Grand Bistro - L3 | Marcus V.', time: '2h', active: true },
   { id: '2', title: 'revisionSaved', desc: 'v2.4 - Riverside Hotel Kitchen', time: '5h', active: false },
   { id: '3', title: 'equipmentAdded', desc: 'Konveksiyonlu Fırın Pro → Grand Bistro', time: 'dün', active: true },
@@ -170,6 +178,7 @@ const initialActivities: ActivityItem[] = [
 export const useProjectStore = create<ProjectState>()(
   persist(
     (set, get) => ({
+      ownerId: null,
       projects: initialProjects,
       selectedProject: null,
       activities: initialActivities,
@@ -258,8 +267,9 @@ export const useProjectStore = create<ProjectState>()(
     }),
     {
       name: '2mc-gastro-projects',
-      version: 1,
+      version: 2,
       partialize: (state) => ({
+        ownerId: state.ownerId,
         projects: state.projects,
         activities: state.activities,
       }),
@@ -267,25 +277,59 @@ export const useProjectStore = create<ProjectState>()(
   )
 );
 
-// ─── Supabase Sync ───
-// Auto-sync on every state change
+// ─── Kullanıcıya bağlı veri + Supabase Sync ───
+// Kural: her hesap YALNIZ kendi projelerini görür. Yerel (localStorage) veri bir
+// sahibe bağlıdır; oturum açan kullanıcı değişirse eski veri silinir ve yeni
+// kullanıcının projeleri Supabase'den yüklenir. Önceden aynı tarayıcıda hesap
+// değiştirince önceki kişinin projeleri yeni hesaba taşınıyor (ve onun adına
+// Supabase'e yazılıyordu) + herkese demo projeler görünüyordu.
+void LEGACY_DEMO_PROJECTS; void LEGACY_DEMO_ACTIVITIES;
+
+let boundUid: string | null = null;
+
+function bindProjectsToUser(uid: string) {
+  if (boundUid === uid) return;
+  boundUid = uid;
+  const st = useProjectStore.getState();
+  if (st.ownerId !== uid) {
+    // Sahibi farklı (veya eski sürüm: sahibi bilinmiyor) → başka kimsenin verisini gösterme.
+    // Anonim ziyaretçinin kendi cihazındaki eski verisi korunur (demo projeler hariç).
+    const keepLocal = uid === 'anonymous' && st.ownerId == null;
+    useProjectStore.setState({
+      ownerId: uid,
+      selectedProject: null,
+      projects: keepLocal ? st.projects.filter((p) => !DEMO_PROJECT_IDS.has(p.id)) : [],
+      activities: keepLocal ? st.activities.filter((a) => !['1', '2', '3'].includes(a.id)) : [],
+    });
+  }
+  if (uid === 'anonymous') return;
+  // Giriş yapmış kullanıcı: Supabase = doğruluk kaynağı (RLS yalnız kendi satırlarını döndürür).
+  loadProjects().then((remote) => {
+    if (boundUid !== uid) return; // bu arada hesap değiştiyse eski cevabı yok say
+    if (!remote) return;
+    const local = useProjectStore.getState();
+    const remoteProjects = remote.projects.filter((p) => !DEMO_PROJECT_IDS.has(p.id));
+    const remoteById = new Map(remoteProjects.map((p) => [p.id, p]));
+    const localIds = new Set(local.projects.map((p) => p.id));
+    const refreshed = local.projects.map((p) => remoteById.get(p.id) || p);
+    const remoteOnly = remoteProjects.filter((p) => !localIds.has(p.id));
+    useProjectStore.setState({
+      projects: [...refreshed, ...remoteOnly],
+      activities: local.activities.length ? local.activities : remote.activities,
+    });
+  });
+}
+
+// Her değişiklikte senkron — yalnız veri gerçekten oturumdaki kullanıcıya aitse.
 useProjectStore.subscribe((state) => {
-  debouncedSyncProjects(state.projects, state.activities);
+  const uid = getSyncUserId();
+  if (uid === 'anonymous' || state.ownerId !== uid) return;
+  debouncedSyncProjects(
+    state.projects.filter((p) => !DEMO_PROJECT_IDS.has(p.id)),
+    state.activities,
+  );
 });
 
-// Load from Supabase on startup (merge with localStorage).
-// Remote = source of truth: mevcut projeleri remote ile TAZELE (görsel/ölçü/fiyat
-// güncellemeleri ve cihazlar arası değişiklikler yansısın), yerel-özel projeleri
-// koru, remote-özel projeleri ekle. (Eski davranış yalnızca yeni proje ekliyordu →
-// güncellenen proje verisi cihaza asla ulaşmıyordu.)
-loadProjects().then((remote) => {
-  if (!remote) return;
-  const local = useProjectStore.getState();
-  const remoteById = new Map(remote.projects.map((p) => [p.id, p]));
-  const localIds = new Set(local.projects.map((p) => p.id));
-  const refreshed = local.projects.map((p) => remoteById.get(p.id) || p);
-  const remoteOnly = remote.projects.filter((p) => !localIds.has(p.id));
-  if (remoteOnly.length > 0 || refreshed.some((p, i) => p !== local.projects[i])) {
-    useProjectStore.setState({ projects: [...refreshed, ...remoteOnly] });
-  }
-});
+// Açılışta ve her oturum değişiminde (giriş, çıkış, hesap değiştirme) bağla.
+bindProjectsToUser(useAuthStore.getState().user?.id || getSyncUserId());
+useAuthStore.subscribe((s) => bindProjectsToUser(s.user?.id || 'anonymous'));

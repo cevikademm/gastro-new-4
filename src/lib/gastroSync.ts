@@ -21,6 +21,9 @@ const USER_ID = () => {
   return 'anonymous';
 };
 
+/** Senkronda kullanılan kullanıcı kimliği ('anonymous' = giriş yok). */
+export const getSyncUserId = (): string => USER_ID();
+
 // ─── Debounce helper ───
 const timers: Record<string, ReturnType<typeof setTimeout>> = {};
 

@@ -6,10 +6,11 @@ vi.mock('../../lib/gastroSync', () => ({
   debouncedSyncProjects: vi.fn(),
   syncProjectsNow: vi.fn(),
   loadProjects: vi.fn(() => Promise.resolve([])),
+  getSyncUserId: vi.fn(() => 'user-123'),
 }));
 
 vi.mock('../../stores/authStore', () => ({
-  useAuthStore: { getState: vi.fn(() => ({ user: { id: 'user-123' } })) },
+  useAuthStore: { getState: vi.fn(() => ({ user: { id: 'user-123' } })), subscribe: vi.fn() },
 }));
 
 describe('project flow integration', () => {
