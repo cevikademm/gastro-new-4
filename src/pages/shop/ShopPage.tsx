@@ -517,7 +517,7 @@ export default function ShopPage() {
                             <h3 className="mt-1.5 text-[13px] font-bold text-[#0F2440] leading-[1.3] line-clamp-2 h-[34px] group-hover:text-brand-red transition-colors">{item.name?.trim() || item.sub || item.fam || item.id}</h3>
 
                             {/* kod — sabit */}
-                            <p className="mt-1 text-[9px] font-mono text-slate-600 truncate h-3">{item.id}</p>
+                            <p className="mt-1 text-[9px] font-mono text-slate-600 truncate h-3">{item.code || item.id.replace(/^handi-/i, '')}</p>
 
                             {/* ölçü — sabit yükseklik, tüm kartlarda hizalı */}
                             <p className="mt-0.5 text-[10px] font-medium text-slate-500 truncate h-3.5">{formatDims(item.l, item.w, item.h) || ' '}</p>
