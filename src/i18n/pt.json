@@ -1582,6 +1582,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Nome",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "company": "Empresa (opcional)",
     "title": "Suporte",
     "contactUs": "Contacte-nos",
     "faq": "FAQ",

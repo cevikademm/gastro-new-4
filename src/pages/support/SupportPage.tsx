@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Send, HelpCircle, MessageSquare, Phone, Mail, Loader2, Inbox } from 'lucide-react';
+import { Send, HelpCircle, MessageSquare, Phone, Mail, Loader2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuthStore } from '../../stores/authStore';
-import { createSupportTicket, fetchSupportTickets, type SupportTicket } from '../../lib/supportTickets';
+import { createSupportTicket } from '../../lib/supportTickets';
 
 // Destek biletlerinin gittiği kutu. Alıcıyı edge function sunucu tarafında
 // sabitler (SUPPORT_INBOX); buradaki değer yalnızca hata durumundaki
@@ -18,24 +18,15 @@ const SUPPORT_INBOX = 'info@2mcgastro.de';
 export default function SupportPage() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
-  const [form, setForm] = useState({ subject: '', message: '', priority: 'medium' });
+  const emptyContact = () => ({ name: user?.fullName || '', email: user?.email || '', phone: '', company: user?.company || '' });
+  const [form, setForm] = useState({ subject: '', message: '', priority: 'medium', ...emptyContact() });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [emailWarning, setEmailWarning] = useState(false);
 
-  const isAdmin = user?.role === 'admin';
-  const [tickets, setTickets] = useState<SupportTicket[]>([]);
-  const [ticketsLoading, setTicketsLoading] = useState(false);
-
-  const loadTickets = useCallback(async () => {
-    if (!isAdmin) return;
-    setTicketsLoading(true);
-    setTickets(await fetchSupportTickets());
-    setTicketsLoading(false);
-  }, [isAdmin]);
-
-  useEffect(() => { void loadTickets(); }, [loadTickets]);
+  // Gelen talepler bu sayfada LİSTELENMEZ: talepler e-postayla info@2mcgastro.de'ye
+  // gider (yanıtla → müşteri), kayıt support_tickets tablosunda + yönetici zil bildiriminde.
 
   /**
    * Bileti önce support_tickets'a YAZAR, sonra e-posta bildirimini dener.
@@ -45,7 +36,7 @@ export default function SupportPage() {
    */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.subject.trim() || !form.message.trim() || sending) return;
+    if (!form.subject.trim() || !form.message.trim() || !form.name.trim() || !form.email.trim() || !form.phone.trim() || sending) return;
     setSending(true);
     setError('');
     setEmailWarning(false);
@@ -54,9 +45,10 @@ export default function SupportPage() {
       subject: form.subject.trim(),
       message: form.message.trim(),
       priority: form.priority,
-      reporterName: user?.fullName || user?.email || '',
-      reporterEmail: user?.email || '',
-      reporterCompany: user?.company || '',
+      reporterName: form.name.trim(),
+      reporterEmail: form.email.trim(),
+      reporterPhone: form.phone.trim(),
+      reporterCompany: form.company.trim(),
     };
 
     try {
@@ -72,7 +64,7 @@ export default function SupportPage() {
     try {
       if (!supabase) throw new Error('no client');
       const { data, error: fnError } = await supabase.functions.invoke('send-email', {
-        body: { template: 'support-ticket', to: SUPPORT_INBOX, replyTo: user?.email || undefined, data: payload },
+        body: { template: 'support-ticket', to: SUPPORT_INBOX, replyTo: payload.reporterEmail || undefined, data: payload },
       });
       if (fnError || data?.error) throw new Error(fnError?.message || String(data?.error));
     } catch {
@@ -80,10 +72,9 @@ export default function SupportPage() {
     }
 
     setSubmitted(true);
-    setForm({ subject: '', message: '', priority: 'medium' });
+    setForm({ subject: '', message: '', priority: 'medium', ...emptyContact() });
     setSending(false);
     setTimeout(() => setSubmitted(false), 5000);
-    void loadTickets();
   };
 
   // Gönderim başarısızsa kullanıcı yazdığını kaybetmesin — hazır mailto.
@@ -124,6 +115,24 @@ export default function SupportPage() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="sup-name" className="block text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.18em] mb-2">{t('support.name')} *</label>
+                  <input id="sup-name" autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg py-3 px-4 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary/40 focus:ring-2 focus:ring-primary/15 outline-none transition-colors" />
+                </div>
+                <div>
+                  <label htmlFor="sup-company" className="block text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.18em] mb-2">{t('support.company')}</label>
+                  <input id="sup-company" autoComplete="organization" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg py-3 px-4 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary/40 focus:ring-2 focus:ring-primary/15 outline-none transition-colors" />
+                </div>
+                <div>
+                  <label htmlFor="sup-email" className="block text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.18em] mb-2">{t('support.email')} *</label>
+                  <input id="sup-email" type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required className="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg py-3 px-4 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary/40 focus:ring-2 focus:ring-primary/15 outline-none transition-colors" />
+                </div>
+                <div>
+                  <label htmlFor="sup-phone" className="block text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.18em] mb-2">{t('support.phone')} *</label>
+                  <input id="sup-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required placeholder="+49 …" className="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg py-3 px-4 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary/40 focus:ring-2 focus:ring-primary/15 outline-none transition-colors" />
+                </div>
+              </div>
               <div>
                 <label className="block text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.18em] mb-2">{t('support.subject')}</label>
                 <input value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required className="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg py-3 px-4 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary/40 focus:ring-2 focus:ring-primary/15 outline-none transition-colors" />
@@ -152,54 +161,6 @@ export default function SupportPage() {
             </form>
           </div>
 
-          {/* Gelen kutusu — YALNIZCA yönetici. Listeyi asıl kısıtlayan RLS
-              (migration 050); buradaki koşul sadece arayüzü sadeleştirir. */}
-          {isAdmin && (
-            <div className="bg-surface-container-lowest rounded-2xl shadow-[0_1px_3px_rgba(15,36,64,0.04),0_8px_24px_-12px_rgba(15,36,64,0.06)] p-6 sm:p-8 border border-outline-variant/40">
-              <h2 className="font-headline font-bold text-primary uppercase tracking-[0.2em] text-xs mb-6 flex items-center gap-2">
-                <span className="w-6 h-px bg-primary" />
-                {t('support.adminInbox')}
-                {tickets.length > 0 && (
-                  <span className="ml-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] tabular-nums">{tickets.length}</span>
-                )}
-              </h2>
-
-              {ticketsLoading && tickets.length === 0 ? (
-                <div className="py-8 text-center"><Loader2 size={18} className="animate-spin mx-auto text-on-surface-variant" /></div>
-              ) : tickets.length === 0 ? (
-                <div className="py-8 text-center text-sm text-on-surface-variant flex flex-col items-center gap-2">
-                  <Inbox size={22} strokeWidth={1.5} className="opacity-50" />
-                  {t('support.inboxEmpty')}
-                </div>
-              ) : (
-                <ul className="divide-y divide-outline-variant/20 -my-3">
-                  {tickets.map((ticket) => (
-                    <li key={ticket.id} className="py-4">
-                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <span className="font-bold text-sm text-on-surface break-words">{ticket.subject}</span>
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                          ticket.priority === 'critical' || ticket.priority === 'high'
-                            ? 'bg-error-container text-error'
-                            : 'bg-surface-container-high text-on-surface-variant'
-                        }`}>
-                          {t(`support.${ticket.priority}`)}
-                        </span>
-                        <span className="ml-auto text-[11px] text-on-surface-variant tabular-nums">
-                          {new Date(ticket.created_at).toLocaleString()}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-sm text-on-surface-variant whitespace-pre-wrap break-words">{ticket.message}</p>
-                      <p className="mt-2 text-[11px] text-on-surface-variant/80 break-words">
-                        {ticket.reporter_name || ticket.reporter_email || t('support.inboxGuest')}
-                        {ticket.reporter_email && ticket.reporter_name ? ` · ${ticket.reporter_email}` : ''}
-                        {ticket.reporter_company ? ` · ${ticket.reporter_company}` : ''}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
         </div>
 
         <div className="space-y-4">

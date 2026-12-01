@@ -1745,6 +1745,10 @@
     "language": "Idioma"
   },
   "support": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "company": "Empresa (opcional)",
     "title": "Soporte",
     "contactUs": "Contáctenos",
     "faq": "Preguntas frecuentes",

@@ -1582,6 +1582,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Nume",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "company": "Firmă (opțional)",
     "title": "Asistență",
     "contactUs": "Contactați-ne",
     "faq": "Întrebări frecvente",

@@ -1582,6 +1582,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Namn",
+    "email": "E-post",
+    "phone": "Telefon",
+    "company": "Företag (valfritt)",
     "title": "Support",
     "contactUs": "Kontakta oss",
     "faq": "FAQ",

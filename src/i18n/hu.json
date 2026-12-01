@@ -1435,6 +1435,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Név",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "company": "Cég (opcionális)",
     "title": "Támogatás",
     "contactUs": "Lépjen kapcsolatba velünk",
     "faq": "GYIK",

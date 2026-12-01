@@ -1582,6 +1582,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Jméno",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "company": "Firma (nepovinné)",
     "title": "Podpora",
     "contactUs": "Kontaktujte nás",
     "faq": "Časté dotazy",

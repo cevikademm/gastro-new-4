@@ -1435,6 +1435,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Navn",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "company": "Virksomhed (valgfrit)",
     "title": "Support",
     "contactUs": "Kontakt os",
     "faq": "FAQ",

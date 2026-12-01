@@ -1745,6 +1745,10 @@
     "language": "Taal"
   },
   "support": {
+    "name": "Naam",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "company": "Bedrijf (optioneel)",
     "title": "Ondersteuning",
     "contactUs": "Neem contact op",
     "faq": "Veelgestelde vragen",

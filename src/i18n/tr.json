@@ -1745,6 +1745,10 @@
     "language": "Dil"
   },
   "support": {
+    "name": "Ad Soyad",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "company": "Firma (isteğe bağlı)",
     "title": "Destek",
     "contactUs": "Bize Ulaşın",
     "faq": "Sıkça Sorulan Sorular",

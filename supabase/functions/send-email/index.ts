@@ -9,7 +9,7 @@
 import { Resend } from "https://esm.sh/resend@3.2.0";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") || "";
-const FROM_EMAIL = Deno.env.get("RESEND_FROM") || "2MC Gastro <noreply@2mcgastro.com>";
+const FROM_EMAIL = Deno.env.get("RESEND_FROM") || "2MC Gastro <noreply@2mcgastro.de>";
 
 const resend = new Resend(RESEND_API_KEY);
 
@@ -54,8 +54,8 @@ const esc = (s: unknown) =>
 // the HTML in via `data.html`.
 function render(template: TemplateName, data: Record<string, unknown>): { subject: string; html: string } {
   const brand = {
-    logo: "https://ohcytmzyjvpfsqejujzs.supabase.co/storage/v1/object/public/2mcwerbung/logo4.png",
-    primary: "#001f65",
+    logo: "https://vwuqvweorjbqxcebnaym.supabase.co/storage/v1/object/public/product-3d/logo/WhatsApp_Imagaae_2026-04-06_202604062102.jpeg",
+    primary: "#931315",
     surface: "#f7f9fb",
     onSurface: "#191c1e",
     onSurfaceVariant: "#43474c",
@@ -73,8 +73,8 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
     </td></tr>
     <tr><td style="padding:32px">${body}</td></tr>
     <tr><td style="padding:20px 32px;border-top:1px solid #eceef0;font-size:12px;color:${brand.onSurfaceVariant}">
-      2MC Gastro · Bergisch Gladbacher Str. 172, 51063 Köln · +49 176 70295844<br/>
-      Bu e-postayı almak istemiyorsanız <a href="https://2mcgastro.com/unsubscribe" style="color:${brand.primary}">aboneliği iptal edin</a>.
+      2MC Gastro · Inhaber: Metehan Çevik · Bergisch Gladbacher Str. 172, 51063 Köln · +49 1515 2271231<br/>
+      Bu e-postayı almak istemiyorsanız <a href="https://www.2mcgastro.de/support" style="color:${brand.primary}">listeden çıkmak için bize yazın</a>.
     </td></tr>
   </table>
 </td></tr></table>
@@ -95,6 +95,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
       const name = esc(data.reporterName) || "—";
       const email = esc(data.reporterEmail) || "—";
       const company = esc(data.reporterCompany);
+      const phone = esc(data.reporterPhone);
       const message = esc(data.message).replace(/\n/g, "<br/>");
 
       const row = (k: string, v: string) =>
@@ -116,6 +117,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
            <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px">
              ${row("Gönderen", name)}
              ${row("E-posta", `<a href="mailto:${email}" style="color:${brand.primary}">${email}</a>`)}
+             ${phone ? row("Telefon", `<a href="tel:${phone.replace(/[^+\d]/g, "")}" style="color:${brand.primary}">${phone}</a>`) : ""}
              ${company ? row("Firma", company) : ""}
            </table>
            <p style="margin:0;font-size:13px;color:${brand.onSurfaceVariant}">
@@ -170,7 +172,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
             <div style="font-size:12px;color:${brand.onSurfaceVariant};text-transform:uppercase;letter-spacing:0.05em">Toplam</div>
             <div style="font-size:24px;font-weight:800;color:${brand.primary}">${total}</div>
           </div>
-          <a href="https://2mcgastro.com/#/orders" style="display:inline-block;background:${brand.primary};color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none">Siparişi görüntüle</a>`,
+          <a href="https://www.2mcgastro.de/orders" style="display:inline-block;background:${brand.primary};color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none">Siparişi görüntüle</a>`,
           `Siparişiniz ${orderNumber} alındı.`,
         ),
       };
@@ -199,7 +201,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
           `<h1 style="font-size:22px;font-weight:700;margin:0 0 12px">Hoş geldiniz, ${name}</h1>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6">Hesabınız oluşturuldu. Ekibimiz başvurunuzu inceliyor; onay sonrası e-posta ile bilgilendirileceksiniz.</p>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6">Bu arada 10.000+ ekipman kataloğumuzu keşfedebilirsiniz.</p>
-          <a href="https://2mcgastro.com" style="display:inline-block;background:${brand.primary};color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none">Katalogu keşfet</a>`,
+          <a href="https://www.2mcgastro.de" style="display:inline-block;background:${brand.primary};color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none">Katalogu keşfet</a>`,
           "2MC Gastro hesabınız oluşturuldu.",
         ),
       };
@@ -210,7 +212,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
         html: shell(
           `<h1 style="font-size:22px;font-weight:700;margin:0 0 12px">Hesabınız onaylandı</h1>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6">2MC Gastro B2B hesabınız onaylandı. Artık özel fiyatlara, proje yönetimine ve teklif oluşturmaya erişebilirsiniz.</p>
-          <a href="https://2mcgastro.com/#/dashboard" style="display:inline-block;background:${brand.primary};color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none">Panele git</a>`,
+          <a href="https://www.2mcgastro.de/dashboard" style="display:inline-block;background:${brand.primary};color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none">Panele git</a>`,
           "B2B hesabınız onaylandı.",
         ),
       };
@@ -224,9 +226,9 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6">İletişim bilgilerinizi aldık. Satış ekibimizden birisi 24 saat içinde size özel bir teklif hazırlayıp geri dönecek.</p>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6">Bu arada yapabilecekleriniz:</p>
           <ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.8">
-            <li><a href="https://2mcgastro.com/design" style="color:${brand.primary}">Ücretsiz 3D mutfak tasarlayın</a></li>
-            <li><a href="https://2mcgastro.com/tools/kitchen-calculator" style="color:${brand.primary}">ROI hesaplayın</a></li>
-            <li><a href="https://2mcgastro.com/diamond" style="color:${brand.primary}">Diamond kataloğunu inceleyin</a></li>
+            <li><a href="https://www.2mcgastro.de/design" style="color:${brand.primary}">Ücretsiz 3D mutfak tasarlayın</a></li>
+            <li><a href="https://www.2mcgastro.de/tools/kitchen-calculator" style="color:${brand.primary}">ROI hesaplayın</a></li>
+            <li><a href="https://www.2mcgastro.de/marke/diamond" style="color:${brand.primary}">Diamond kataloğunu inceleyin</a></li>
           </ul>
           <p style="margin:0;font-size:13px;color:${brand.onSurfaceVariant}">Kaynak: ${source}</p>`,
           "İletişim bilgilerinizi aldık; 24 saat içinde dönüş yapacağız.",
@@ -235,7 +237,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
     }
     case "quote-ready": {
       const projectName = String(data.projectName || "Proje");
-      const pdfUrl = String(data.pdfUrl || "https://2mcgastro.com");
+      const pdfUrl = String(data.pdfUrl || "https://www.2mcgastro.de");
       return {
         subject: `Teklifiniz hazır — ${projectName}`,
         html: shell(
@@ -249,7 +251,7 @@ function render(template: TemplateName, data: Record<string, unknown>): { subjec
     }
     case "lead-magnet": {
       const title = String(data.title || "Ücretsiz Rehber");
-      const downloadUrl = String(data.downloadUrl || "https://2mcgastro.com");
+      const downloadUrl = String(data.downloadUrl || "https://www.2mcgastro.de");
       return {
         subject: `${title} — İndirme bağlantınız`,
         html: shell(

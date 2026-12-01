@@ -15,6 +15,7 @@ export interface SupportTicket {
   reporter_name: string | null;
   reporter_email: string | null;
   reporter_company: string | null;
+  reporter_phone?: string | null;
   created_at: string;
 }
 
@@ -25,6 +26,7 @@ export interface NewSupportTicket {
   reporterName?: string;
   reporterEmail?: string;
   reporterCompany?: string;
+  reporterPhone?: string;
 }
 
 /**
@@ -51,6 +53,7 @@ export async function createSupportTicket(input: NewSupportTicket): Promise<void
       reporter_name: input.reporterName || null,
       reporter_email: input.reporterEmail || null,
       reporter_company: input.reporterCompany || null,
+      reporter_phone: input.reporterPhone || null,
     });
 
   if (error) throw new Error(error.message);
