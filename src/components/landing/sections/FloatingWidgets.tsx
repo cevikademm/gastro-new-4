@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, MessageCircle, X } from 'lucide-react';
+import { COMPANY_INFO } from '../../../lib/companyInfo';
 
 /**
  * Floating widgets: WhatsApp button (bottom-right) + live chat bubble (bottom-left).
@@ -63,7 +64,9 @@ export function FloatingWidgets() {
 
       {/* WhatsApp */}
       <a
-        href="https://wa.me/4917670295844"
+        href={`https://wa.me/${COMPANY_INFO.phoneE164.replace(/\D/g, '')}`}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={t('landing.chat.whatsappAria')}
         className="fixed bottom-28 right-5 z-[90] h-14 w-14 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform sm:bottom-24 sm:right-6 sm:h-16 sm:w-16 md:bottom-6"
         style={{
