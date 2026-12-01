@@ -24,6 +24,7 @@ import {
   Truck,
   Wrench,
   Zap,
+  FileText,
 } from 'lucide-react';
 
 // Core Components & Stores
@@ -1666,6 +1667,13 @@ export function LandingPage() {
                       <img src={pm.src} alt={pm.name} loading="lazy" className="max-h-5 max-w-[44px] object-contain" />
                     </span>
                   ))}
+                  <span
+                    title="Auf Rechnung"
+                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 shadow-sm text-[10px] font-black uppercase tracking-wider text-slate-700"
+                  >
+                    <FileText size={14} strokeWidth={2.2} aria-hidden="true" />
+                    Auf Rechnung
+                  </span>
                 </div>
               </div>
 
