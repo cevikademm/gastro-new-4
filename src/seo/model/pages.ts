@@ -13,6 +13,7 @@ import { CATEGORY_TREE, findCategory, findSubcategory, type SeoCategory, type Se
 import { BRANDS_DE, findBrand } from '../../content/seo/brands.de';
 import { BRANCHEN_DE, findBranche } from '../../content/seo/branchen.de';
 import { STAEDTE_DE, findCity } from '../../content/seo/staedte.de';
+import { UEBER_UNS_DE } from '../../content/ueberUns.de';
 import { BLOG_POSTS } from '../../content/blog/posts';
 import { COMPETITORS } from '../../content/compare/competitors';
 import { RATGEBER_INDEX as ratgeberIndex } from '../../content/ratgeber/index.generated';
@@ -648,6 +649,11 @@ export async function staticModel(route: SeoRoute): Promise<PageModel> {
   const body = page(L,
     breadcrumbNav(L, crumbs) +
     `<h1>${esc(sp.title.split(' – ')[0])}</h1><p>${esc(sp.description)}</p>` +
+    (route.params.slug === 'ueber-uns'
+      ? `<p><strong>${esc(UEBER_UNS_DE.subtitle)}</strong></p>` + UEBER_UNS_DE.sections.map((s) =>
+          `<section>${s.h ? `<h2>${esc(s.h)}</h2>` : ''}${s.p.map((x) => `<p>${esc(x)}</p>`).join('')}` +
+          `${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${s.emphasis ? `<p><strong>${esc(s.emphasis)}</strong></p>` : ''}</section>`).join('')
+      : '') +
     (route.params.slug === 'impressum' ? `<section><h2>Anbieter</h2><p>${esc(COMPANY_INFO.legalName)}<br>Inhaber: ${esc(COMPANY_INFO.owner)}<br>${esc(COMPANY_INFO.street)}<br>${esc(COMPANY_INFO.zipCity)}, Deutschland<br>Telefon: ${esc(COMPANY_INFO.phoneDisplay)}<br>E-Mail: ${esc(COMPANY_INFO.email)}<br>USt-IdNr.: ${esc(COMPANY_INFO.vat)}${COMPANY_INFO.register.number ? `<br>Handelsregister: ${esc(COMPANY_INFO.register.number)}, ${esc(COMPANY_INFO.register.court)}` : ''}${COMPANY_INFO.register.managingDirector ? `<br>Geschäftsführer: ${esc(COMPANY_INFO.register.managingDirector)}` : ''}</p></section>` : ''),
   );
   return makeModel(route, {

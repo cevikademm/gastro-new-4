@@ -16,12 +16,13 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { COMPANY_INFO } from '../../lib/companyInfo';
+import { UEBER_UNS_DE } from '../../content/ueberUns.de';
 
 export type InfoSlug =
   | 'about' | 'careers' | 'shipping' | 'newsletter'
   | 'imprint' | 'privacy' | 'terms' | 'cancellation' | 'cookies';
 
-interface Section { h?: string; p: string[]; list?: string[] }
+interface Section { h?: string; p: string[]; list?: string[]; emphasis?: string }
 interface PageContent { title: string; subtitle?: string; sections: Section[] }
 type Lang = 'tr' | 'de';
 
@@ -52,16 +53,11 @@ function buildContent(t: TFunction): Record<InfoSlug, Record<Lang, PageContent>>
         title: t('info.about.title'),
         subtitle: t('info.about.subtitle'),
         sections: [
-          { p: [
-            t('info.about.intro1'),
-            t('info.about.intro2'),
-          ] },
-          { h: t('info.about.offering.h'), p: [], list: [
-            t('info.about.offering.item1'),
-            t('info.about.offering.item2'),
-            t('info.about.offering.item3'),
-            t('info.about.offering.item4'),
-          ] },
+          { p: [t('info.about.intro1'), t('info.about.intro2'), t('info.about.intro3')] },
+          { h: t('info.about.oneHand.h'), p: [t('info.about.oneHand.p1'), t('info.about.oneHand.p2')] },
+          { h: t('info.about.services.h'), p: [], list: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => t(`info.about.services.item${n}`)) },
+          { h: t('info.about.philosophy.h'), p: [t('info.about.philosophy.p1'), t('info.about.philosophy.p2'), t('info.about.philosophy.p3')], emphasis: t('info.about.philosophy.motto') },
+          { p: [t('info.about.closing')] },
           { h: t('info.about.company.h'), p: [], list: [
             C.legalName,
             ADDRESS,
@@ -72,19 +68,10 @@ function buildContent(t: TFunction): Record<InfoSlug, Record<Lang, PageContent>>
         ],
       },
       de: {
-        title: 'Über uns',
-        subtitle: 'Alles aus einer Hand für die Profiküche: Produkte, Planung, Angebot.',
+        title: UEBER_UNS_DE.title,
+        subtitle: UEBER_UNS_DE.subtitle,
         sections: [
-          { p: [
-            `2MC Gastro ist ein Anbieter für gewerbliche Küchentechnik mit Sitz in Köln. Für Restaurants, Hotels, Cafés, Catering und Gemeinschaftsverpflegung bündeln wir Produkte führender Hersteller – u. a. Diamond, CombiSteel und HENDI – in einem Katalog.`,
-            `Wir verkaufen nicht nur Geräte: Mit unserem 2D/3D-Küchenplaner gestalten wir das Layout gemeinsam, erzeugen aus dem Projekt per Klick ein Angebot und begleiten den Prozess von der Bestellung bis zur Lieferung.`,
-          ] },
-          { h: 'Unsere Leistungen', p: [], list: [
-            'Koch-, Kühl-, Vorbereitungs-, Spül- und Lüftungstechnik',
-            'Kostenlose 2D/3D-Küchenplanung und Layout-Beratung',
-            'Projektbezogene Angebote, Produktvergleich und Stücklisten (BOM)',
-            'Paket- und Palettenversand nach Deutschland und Europa',
-          ] },
+          ...UEBER_UNS_DE.sections,
           { h: 'Unternehmen', p: [], list: [`${C.legalName}`, ADDRESS, `Tel.: ${C.phone}`, `E-Mail: ${CONTACT_EMAIL}`, `USt-IdNr.: ${C.vat}`] },
         ],
       },
@@ -487,6 +474,7 @@ export default function InfoPage({ slug }: { slug: InfoSlug }) {
                 {s.list.map((item, j) => <li key={j}>{item}</li>)}
               </ul>
             )}
+            {s.emphasis && <p className="mt-4 font-bold text-on-surface">{s.emphasis}</p>}
           </section>
         ))}
       </div>

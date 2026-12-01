@@ -13,7 +13,7 @@ import type { SeoRoute, SeoRouteKind } from './types';
 
 /** Yasal + kurumsal statik sayfalar (InfoPage). Almanca canonical slug → InfoPage slug. */
 export const STATIC_PAGES: Record<string, { info: string; title: string; description: string }> = {
-  'ueber-uns':        { info: 'about',        title: 'Über uns – 2MC Gastro Köln', description: 'Gewerbliche Küchentechnik aus Köln: Diamond, CombiSteel und HENDI in einem Katalog, kostenlose 2D/3D-Küchenplanung, projektbezogene Angebote und Lieferung in ganz Deutschland.' },
+  'ueber-uns':        { info: 'about',        title: 'Über uns – 2MC Gastro Köln', description: '2MC Gastro aus Köln: professionelle Gastronomietechnik, individuelle 2D/3D-Küchenplanung und schlüsselfertige Gastronomieprojekte – mit Fagor Professional, Diamond, Combisteel und HENDI. Alles aus einer Hand.' },
   'karriere':         { info: 'careers',      title: 'Karriere bei 2MC Gastro', description: 'Initiativbewerbungen in Vertrieb, Projektplanung, Logistik und Software sind jederzeit willkommen.' },
   'versand':          { info: 'shipping',     title: 'Versand & Lieferung – Paket, Spedition, Lieferzeiten', description: 'Paketversand mit DHL/UPS/DPD, Großgeräte per Spedition frei Bordsteinkante, auf Wunsch Vertragen und Montage. Lieferzeiten und Versandkosten im Überblick.' },
   'newsletter':       { info: 'newsletter',   title: 'Newsletter – Neue Produkte & Aktionen', description: 'Neue Produkte, Aktionen und Branchentrends einmal im Monat per E-Mail. Jederzeit abbestellbar.' },

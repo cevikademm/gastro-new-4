@@ -3695,16 +3695,36 @@
   "info": {
     "about": {
       "title": "Hakkımızda",
-      "subtitle": "Profesyonel mutfaklar için tek elden çözüm: ürün, planlama, teklif.",
-      "intro1": "2MC Gastro, Köln merkezli bir endüstriyel mutfak ekipmanları tedarikçisidir. Restoran, otel, kafe, catering ve toplu yemek işletmeleri için Diamond, CombiSteel ve HENDI başta olmak üzere önde gelen üreticilerin ürünlerini tek katalogda sunar.",
-      "intro2": "Sadece ürün satmıyoruz: 2B/3B mutfak planlama aracımızla yerleşimi birlikte tasarlıyor, projeden tek tıkla teklif (Angebot) üretiyor ve siparişten teslimata kadar süreci takip ediyoruz.",
-      "offering": {
-        "h": "Neler sunuyoruz?",
-        "item1": "Pişirme, soğutma, hazırlık, bulaşık ve havalandırma ekipmanları",
-        "item2": "Ücretsiz 2B/3B mutfak planlama ve yerleşim danışmanlığı",
-        "item3": "Proje bazlı teklif, karşılaştırma ve malzeme listesi (BOM)",
-        "item4": "Almanya ve Avrupa geneline paket/palet sevkiyat"
+      "subtitle": "Sadece mutfak ekipmanı tedarik etmiyoruz. Gastronomi konseptlerini hayata geçiriyoruz.",
+      "intro1": "2MC Gastro; profesyonel gastronomi ekipmanları, kişiye özel mutfak planlaması ve anahtar teslim gastronomi projelerinde Köln merkezli yetkin çözüm ortağınızdır.",
+      "intro2": "Gastronomi işletmelerine, restoranlara, otellere, franchise şirketlerine, yatırımcılara ve toplu yemek kuruluşlarına ilk fikirden projenin başarıyla hayata geçmesine kadar eşlik ediyoruz.",
+      "intro3": "Amacımız; yalnızca teknik olarak değil, ekonomik, işlevsel ve geleceğe dönük olarak da ikna eden profesyonel mutfaklar oluşturmaktır.",
+      "oneHand": {
+        "h": "Her şey tek elden. Mutfağınız için.",
+        "p1": "Kişiye özel danışmanlıktan profesyonel 2B ve 3B planlamaya, teslimattan uzman montaja kadar müşterilerimizin ihtiyaçlarına tam olarak uyan bütünsel çözümler sunuyoruz.",
+        "p2": "Fagor Professional, Diamond, Combisteel ve HENDI gibi uluslararası alanda kendini kanıtlamış üreticilerle iş birliğimiz sayesinde yüksek kaliteli mutfak teknolojisini profesyonel proje yetkinliğiyle birleştiriyoruz."
       },
+      "services": {
+        "h": "Hizmetlerimiz",
+        "item1": "Kişiye özel gastronomi danışmanlığı ve proje geliştirme",
+        "item2": "Profesyonel 2B ve 3B mutfak planlama",
+        "item3": "Anahtar teslim gastronomi ve endüstriyel mutfak projeleri",
+        "item4": "Profesyonel pişirme, soğutma, bulaşık ve hazırlık ekipmanları",
+        "item5": "Kişiye özel soğuk oda ve donuk oda çözümleri",
+        "item6": "Gastronomi mobilyası ve iç mimari",
+        "item7": "Food truck ve satış araçlarının planlanması ve donatılması",
+        "item8": "Teslimat, uzman montaj ve devreye alma",
+        "item9": "Kişiye özel leasing ve finansman seçenekleri",
+        "item10": "Almanya ve Avrupa genelinde proje yönetimi"
+      },
+      "philosophy": {
+        "h": "Felsefemiz",
+        "p1": "Her başarılı gastronomi işletmesi iyi düşünülmüş bir konseptle başlar. Bu yüzden yalnızca tek tek cihazlara değil; iş akışları, mekân tasarımı, enerji verimliliği ve ekonomikliğin bütününe bakıyoruz.",
+        "p2": "Yeni açılış, modernizasyon ya da büyüme – işletmenizle birlikte büyüyen çözümler geliştiriyoruz.",
+        "p3": "2MC Gastro ile vizyonunuzu anlayan ve onu sizinle birlikte hayata geçiren bir ortağı seçmiş olursunuz.",
+        "motto": "Sizin vizyonunuz. Bizim uzmanlığımız. Sizin başarınız."
+      },
+      "closing": "2MC Gastro – Her şey tek elden. Mutfağınız için.",
       "company": {
         "h": "Firma bilgileri",
         "phone": "Tel: {{phone}}",
