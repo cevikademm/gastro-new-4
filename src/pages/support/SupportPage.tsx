@@ -211,8 +211,8 @@ export default function SupportPage() {
               <a href="mailto:info@2mcgastro.de" className="flex items-center gap-3 text-white/85 hover:text-white transition-colors">
                 <Mail size={14} className="text-[var(--c-clay-soft)]" /> info@2mcgastro.de
               </a>
-              <a href="tel:+493012345678" className="flex items-center gap-3 text-white/85 hover:text-white transition-colors">
-                <Phone size={14} className="text-[var(--c-clay-soft)]" /> +49 30 123 456 78
+              <a href="tel:+4915152271231" className="flex items-center gap-3 text-white/85 hover:text-white transition-colors">
+                <Phone size={14} className="text-[var(--c-clay-soft)]" /> +49 1515 2271231
               </a>
             </div>
           </div>

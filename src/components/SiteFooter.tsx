@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Mail, Phone,
-  Banknote, Landmark,
+  Banknote, Landmark, FileText,
   Truck, Package, PackageCheck, Forklift, Container,
   Shield,
 } from 'lucide-react';
@@ -58,6 +58,9 @@ type Brand = {
 const PM_BG = 'bg-white border border-slate-200';
 const PM_TEXT = 'text-slate-600';
 
+// Kauf auf Rechnung — ızgaranın altında tam genişlik kart olarak gösterilir.
+const INVOICE_PAYMENT: Brand = { name: 'Auf Rechnung', bg: PM_BG, text: PM_TEXT, Icon: FileText };
+
 const PAYMENT_METHODS: Brand[] = [
   { name: 'Vorkasse',          logoColor: '475569',     bg: PM_BG, text: PM_TEXT, Icon: Landmark },
   { name: 'PayPal',            slug: 'paypal',          logoColor: '003087', bg: PM_BG, text: PM_TEXT, Icon: Landmark },
@@ -83,13 +86,13 @@ export const SHIPPING_CARRIERS: Brand[] = [
   { name: 'Palet',                                                bg: 'bg-gradient-to-br from-stone-600 to-stone-800', text: 'text-white',     Icon: Forklift     },
 ];
 
-function BrandCard({ b }: { b: Brand }) {
+function BrandCard({ b, wide = false }: { b: Brand; wide?: boolean }) {
   const Icon = b.Icon;
   const logoUrl = b.slug ? `https://cdn.simpleicons.org/${b.slug}/${b.logoColor ?? 'FFFFFF'}` : null;
   return (
     <div
       title={b.name}
-      className={`relative aspect-[5/3] ${b.bg} ${b.text} rounded-lg flex items-center justify-center overflow-hidden shadow-sm hover:shadow-md hover:scale-[1.04] transition-all cursor-default group`}
+      className={`relative ${wide ? 'col-span-3 h-12' : 'aspect-[5/3]'} ${b.bg} ${b.text} rounded-lg flex items-center justify-center overflow-hidden shadow-sm hover:shadow-md hover:scale-[1.04] transition-all cursor-default group`}
     >
       <div className="absolute inset-0 bg-gradient-to-br from-white/15 to-transparent pointer-events-none" />
       {logoUrl ? (
@@ -107,7 +110,7 @@ function BrandCard({ b }: { b: Brand }) {
         />
       ) : null}
       <span
-        className="relative z-10 flex-col items-center gap-0.5"
+        className={`relative z-10 items-center ${wide ? 'flex-row gap-2' : 'flex-col gap-0.5'}`}
         style={{ display: logoUrl ? 'none' : 'flex' }}
       >
         <Icon size={16} strokeWidth={2} className="opacity-90 group-hover:scale-110 transition-transform" />
@@ -226,6 +229,7 @@ export default function SiteFooter() {
             <h4 className="serif text-lg font-bold mb-6">{t('footer.trust', 'Zahlung & Sicherheit')}</h4>
             <div className="grid grid-cols-3 gap-2 mb-6">
               {PAYMENT_METHODS.slice(0, 6).map((p) => <BrandCard key={p.name} b={p} />)}
+              <BrandCard b={INVOICE_PAYMENT} wide />
             </div>
             <div className="flex items-center gap-3 p-4 bg-white border border-[var(--c-line)] rounded-2xl shadow-sm">
               <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600 shrink-0">

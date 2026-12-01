@@ -200,7 +200,7 @@ export function Footer() {
               </li>
               <li className="flex gap-4">
                 <Phone className="w-5 h-5 text-brand-red shrink-0" />
-                <span>+49 (0) 221 1234 5678<br />+90 (212) 123 45 67</span>
+                <span>+49 1515 2271231</span>
               </li>
               <li className="flex gap-4">
                 <Mail className="w-5 h-5 text-brand-red shrink-0" />

@@ -26,7 +26,7 @@ export default function ImpressumPage() {
           <p><strong>Handelsregister:</strong> HRB XXXXX, Amtsgericht [Stadt]</p>
           <p><strong>USt-IdNr.:</strong> DE365660948</p>
           <p><strong>E-Mail:</strong> <a href="mailto:info@2mcgastro.de" className="text-primary hover:underline">info@2mcgastro.de</a></p>
-          <p><strong>Telefon:</strong> +49 (0) 221 1234 5678</p>
+          <p><strong>Telefon:</strong> +49 1515 2271231</p>
         </div>
       ) : i18n.language === 'en' ? (
         <div className="space-y-2 text-sm text-on-surface-variant">
@@ -36,7 +36,7 @@ export default function ImpressumPage() {
           <p><strong>Trade Register:</strong> HRB XXXXX, District Court [City]</p>
           <p><strong>VAT ID:</strong> DE365660948</p>
           <p><strong>Email:</strong> <a href="mailto:info@2mcgastro.de" className="text-primary hover:underline">info@2mcgastro.de</a></p>
-          <p><strong>Phone:</strong> +49 (0) 221 1234 5678</p>
+          <p><strong>Phone:</strong> +49 1515 2271231</p>
         </div>
       ) : (
         <div className="space-y-2 text-sm text-on-surface-variant">
@@ -46,7 +46,7 @@ export default function ImpressumPage() {
           <p><strong>{t('legal.impressum.company.registerLabel')}</strong> HRB XXXXX, {t('legal.impressum.company.registerCourt')} [{t('legal.impressum.company.registerCityPlaceholder')}]</p>
           <p><strong>{t('legal.impressum.company.vatLabel')}</strong> DE365660948</p>
           <p><strong>{t('legal.impressum.company.emailLabel')}</strong> <a href="mailto:info@2mcgastro.de" className="text-primary hover:underline">info@2mcgastro.de</a></p>
-          <p><strong>{t('legal.impressum.company.phoneLabel')}</strong> +49 (0) 221 1234 5678</p>
+          <p><strong>{t('legal.impressum.company.phoneLabel')}</strong> +49 1515 2271231</p>
         </div>
       ),
     },

@@ -29,7 +29,7 @@ const DEFAULT_COMPANY_INFO: CompanyInfo = {
   address: 'Beispielstraße 123',
   city: 'Berlin',
   zipCode: '10115',
-  phone: '+49 30 123456789',
+  phone: '+49 1515 2271231',
   email: 'info@2mcgastro.de',
   hrb: 'HRB 234567 Amtsgericht Berlin',
   ustIdNr: 'DE365660948',

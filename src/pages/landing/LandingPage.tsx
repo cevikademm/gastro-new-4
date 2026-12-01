@@ -1630,7 +1630,7 @@ export function LandingPage() {
                     <li>2MC Werbung</li>
                     <li>Bergisch Gladbacher Str. 172, 51063 Köln</li>
                     <li>{t('landing.landingFooter.germany')}</li>
-                    <li>{t('landing.landingFooter.telPrefix')}: +49 176 70295844</li>
+                    <li>{t('landing.landingFooter.telPrefix')}: +49 1515 2271231</li>
                   </ul>
                 </div>
 

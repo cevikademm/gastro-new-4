@@ -26,11 +26,11 @@ export const COMPANY_INFO = {
   /** Geriye dönük tek satır adres. */
   address: 'Bergisch Gladbacher Str. 172, 51063 Köln',
   /** Kullanıcıya gösterilen ulusal biçim. */
-  phone: '0176 70295844',
+  phone: '01515 2271231',
   /** Uluslararası (E.164) — tel: linkleri, JSON-LD, dizin kayıtları. */
-  phoneE164: '+4917670295844',
+  phoneE164: '+4915152271231',
   /** Okunabilir uluslararası biçim. */
-  phoneDisplay: '+49 176 70295844',
+  phoneDisplay: '+49 1515 2271231',
   email: 'info@2mcgastro.de',
   website: 'https://www.2mcgastro.de',
   /** USt-IdNr. */

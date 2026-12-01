@@ -45,7 +45,7 @@ Empfänger / Recipient:
 Musterstraße 12
 10115 Berlin, Deutschland
 info@2mcgastro.de
-+49 30 1234 5678
++49 1515 2271231
 
 Bestellung / Order: ${order.order_number}
 Bestelldatum / Order Date: ${orderDate.toLocaleDateString('de-DE')}
@@ -207,7 +207,7 @@ Notes on right of withdrawal:
               <p>2MC Werbung & Gastro</p>
               <p>Musterstraße 12, 10115 Berlin</p>
               <p>E-Mail: info@2mcgastro.de</p>
-              <p>Telefon: +49 30 1234 5678</p>
+              <p>Telefon: +49 1515 2271231</p>
             </div>
           </div>
         </div>
