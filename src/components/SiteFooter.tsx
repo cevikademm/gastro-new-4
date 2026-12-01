@@ -183,7 +183,9 @@ export default function SiteFooter() {
               <strong className="text-[var(--c-ink)]">{COMPANY_INFO.legalName}</strong><br />
               {t('footer.owner', 'Inhaber: {{name}}', { name: COMPANY_INFO.owner })}<br />
               {COMPANY_INFO.street}<br />
-              {COMPANY_INFO.zipCity}, Deutschland
+              {COMPANY_INFO.zipCity}, Deutschland<br />
+              <a href={`tel:${COMPANY_INFO.phoneE164}`} className="inline-flex items-center gap-1.5 mt-2 hover:text-[var(--c-clay)]"><Phone size={13} aria-hidden="true" />{COMPANY_INFO.phoneDisplay}</a><br />
+              <a href={`mailto:${COMPANY_INFO.email}`} className="inline-flex items-center gap-1.5 hover:text-[var(--c-clay)]"><Mail size={13} aria-hidden="true" />{COMPANY_INFO.email}</a>
             </address>
             <div className="flex gap-4">
               <a

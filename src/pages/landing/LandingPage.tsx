@@ -1631,7 +1631,8 @@ export function LandingPage() {
                     <li>2MC Werbung</li>
                     <li>Bergisch Gladbacher Str. 172, 51063 Köln</li>
                     <li>{t('landing.landingFooter.germany')}</li>
-                    <li>{t('landing.landingFooter.telPrefix')}: +49 1515 2271231</li>
+                    <li><a href="tel:+4915152271231" className="hover:text-brand-red transition-colors">{t('landing.landingFooter.telPrefix')}: +49 1515 2271231</a></li>
+                    <li><a href="mailto:info@2mcgastro.de" className="hover:text-brand-red transition-colors">E-Mail: info@2mcgastro.de</a></li>
                   </ul>
                 </div>
 

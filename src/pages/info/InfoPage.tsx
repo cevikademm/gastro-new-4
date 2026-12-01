@@ -222,6 +222,7 @@ function buildContent(t: TFunction): Record<InfoSlug, Record<Lang, PageContent>>
           { h: t('info.privacy.controller.h'), p: [], list: [
             C.legalName,
             ADDRESS,
+            t('info.about.company.phone', { phone: C.phone }),
             t('info.privacy.controller.email', { email: CONTACT_EMAIL }),
           ] },
           { h: t('info.privacy.hosting.h'), p: [
@@ -248,7 +249,7 @@ function buildContent(t: TFunction): Record<InfoSlug, Record<Lang, PageContent>>
         title: 'Datenschutzerklärung',
         subtitle: 'Wie wir Ihre personenbezogenen Daten nach DSGVO verarbeiten.',
         sections: [
-          { h: '1. Verantwortlicher', p: [], list: [C.legalName, ADDRESS, `E-Mail: ${CONTACT_EMAIL}`] },
+          { h: '1. Verantwortlicher', p: [], list: [C.legalName, ADDRESS, `Telefon: ${C.phone}`, `E-Mail: ${CONTACT_EMAIL}`] },
           { h: '2. Hosting und Server-Logfiles', p: [
             'Die Website wird bei Vercel Inc. gehostet. Bei jedem Zugriff werden IP-Adresse, Datum/Uhrzeit, aufgerufene Seite, Browser und Betriebssystem technisch bedingt in Server-Logfiles gespeichert (Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse am sicheren Betrieb) und nach kurzer Zeit gelöscht.',
           ] },
