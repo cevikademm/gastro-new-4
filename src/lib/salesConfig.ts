@@ -8,4 +8,4 @@
  * 'true' değilse `create-payment-intent` ödeme açmaz. Satışı yeniden açmak
  * için İKİSİ de açılmalıdır (bkz. proje raporu satis/2026-12-08-…).
  */
-export const SALES_ENABLED = false;
+export const SALES_ENABLED = true;
