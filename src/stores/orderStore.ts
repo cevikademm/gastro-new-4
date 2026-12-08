@@ -47,7 +47,10 @@ export interface CheckoutAddress {
   country: string;
 }
 
-export type CheckoutOrderError = 'sales_paused' | 'price_mismatch' | 'not_authenticated' | 'invalid' | 'unknown';
+export type CheckoutOrderError = 'sales_paused' | 'price_mismatch' | 'invoice_not_allowed' | 'not_authenticated' | 'invalid' | 'unknown';
+
+/** 'stripe' = çevrim içi ödeme · 'invoice' = Kauf auf Rechnung (yalnız onaylı işletme hesapları). */
+export type CheckoutPaymentMethod = 'stripe' | 'invoice';
 
 /**
  * Siparişin gösterilecek tutarları. Sunucu fiyatladıysa saklanan değerler,
@@ -80,6 +83,7 @@ interface OrderState {
    */
   createCheckoutOrder: (
     items: OrderItem[], shippingMethod: string, address: CheckoutAddress, notes?: string,
+    paymentMethod?: CheckoutPaymentMethod,
   ) => Promise<{ order: Order | null; errorCode?: CheckoutOrderError }>;
   deleteOrder: (id: string) => Promise<boolean>;
   getOrderById: (id: string) => Order | undefined;
@@ -213,7 +217,7 @@ export const useOrderStore = create<OrderState>()(
         return localOrder;
       },
 
-      createCheckoutOrder: async (items, shippingMethod, address, notes = '') => {
+      createCheckoutOrder: async (items, shippingMethod, address, notes = '', paymentMethod = 'stripe') => {
         if (!supabase) return { order: null, errorCode: 'unknown' };
         try {
           const { data, error } = await supabase.rpc('create_gastro_order', {
@@ -229,12 +233,14 @@ export const useOrderStore = create<OrderState>()(
             p_shipping_method: shippingMethod,
             p_shipping_address: address,
             p_notes: notes,
+            p_payment_method: paymentMethod,
           });
           if (error || !data) {
             const msg = error?.message || '';
             const errorCode: CheckoutOrderError =
               msg.includes('sales_paused') ? 'sales_paused'
               : msg.includes('price_mismatch') ? 'price_mismatch'
+              : msg.includes('invoice_not_allowed') ? 'invoice_not_allowed'
               : msg.includes('not_authenticated') ? 'not_authenticated'
               : msg.includes('invalid_') ? 'invalid'
               : 'unknown';

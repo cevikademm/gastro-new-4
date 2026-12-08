@@ -1585,7 +1585,9 @@
       "processing": "Fizetés feldolgozás alatt",
       "failed": "Sikertelen fizetés",
       "refunded": "Visszatérítve",
-      "unpaidWarning": "Ezt a rendelést még nem fizették ki. Szállítás előtt ellenőrizze a fizetést."
+      "unpaidWarning": "Ezt a rendelést még nem fizették ki. Szállítás előtt ellenőrizze a fizetést.",
+      "markPaid": "Megjelölés fizetettként",
+      "markPaidConfirm": "Megerősíti, hogy a rendelés kifizetése megérkezett a számlájára?"
     },
     "myOrders": "Rendeléseim",
     "orderCount": "{{count}} rendelés",
@@ -2325,6 +2327,12 @@
   "checkout": {
     "salesPaused": "Az online rendelés átmenetileg nem elérhető. Rendeléséhez kérjük, vegye fel velünk a kapcsolatot.",
     "priceChanged": "A kosarában lévő egyik termék ára frissült. Kérjük, frissítse a kosarat, és próbálja újra.",
+    "chooseMethod": "Válasszon fizetési módot",
+    "payOnline": "Online fizetés",
+    "payOnlineHint": "Kártya, Klarna, Apple Pay, Google Pay és egyebek",
+    "orderWithInvoice": "Megrendelés fizetési kötelezettséggel",
+    "invoiceSuccessTitle": "Rendelését megkaptuk",
+    "invoiceSuccessDesc": "Rendelését ellenőrizzük. A számlát e-mailben küldjük; a szállítás jóváhagyás után történik.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

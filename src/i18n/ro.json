@@ -1732,7 +1732,9 @@
       "processing": "Plată în procesare",
       "failed": "Plată eșuată",
       "refunded": "Rambursată",
-      "unpaidWarning": "Această comandă nu a fost plătită. Verificați plata înainte de expediere."
+      "unpaidWarning": "Această comandă nu a fost plătită. Verificați plata înainte de expediere.",
+      "markPaid": "Marchează ca plătită",
+      "markPaidConfirm": "Confirmați că plata pentru această comandă a ajuns în contul dumneavoastră?"
     },
     "myOrders": "Comenzile mele",
     "orderCount": "{{count}} comenzi",
@@ -2472,6 +2474,12 @@
   "checkout": {
     "salesPaused": "Comenzile online sunt temporar indisponibile. Vă rugăm să ne contactați pentru comanda dumneavoastră.",
     "priceChanged": "Prețul unui produs din coș a fost actualizat. Vă rugăm să reîmprospătați coșul și să încercați din nou.",
+    "chooseMethod": "Alegeți metoda de plată",
+    "payOnline": "Plătiți online",
+    "payOnlineHint": "Card, Klarna, Apple Pay, Google Pay și altele",
+    "orderWithInvoice": "Comandă cu obligație de plată",
+    "invoiceSuccessTitle": "Comanda dumneavoastră a fost primită",
+    "invoiceSuccessDesc": "Verificăm comanda dumneavoastră. Veți primi factura pe e-mail; expedierea se face după aprobare.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useAdminStore, type AdminOrder, type AdminOrderStatus } from '../../stores/adminStore';
 import { orderTotals } from '../../stores/orderStore';
+import ConfirmDialog from '../../components/ConfirmDialog';
 import { sendOrderWhatsapp } from '../../lib/orderWhatsapp';
 import { downloadOrderPdf } from '../../lib/orderPdf';
 
@@ -45,7 +46,7 @@ function fmtDate(s: string) {
 
 export default function AdminOrdersPage() {
   const { t } = useTranslation();
-  const { orders, ordersLoading, error, fetchAllOrders, updateOrderStatus, addOrderNote, updateOrderTracking } = useAdminStore();
+  const { orders, ordersLoading, error, fetchAllOrders, updateOrderStatus, addOrderNote, updateOrderTracking, markOrderPaid } = useAdminStore();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | AdminOrderStatus>('all');
   const [selected, setSelected] = useState<AdminOrder | null>(null);
@@ -177,10 +178,15 @@ export default function AdminOrdersPage() {
                         <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold border ${meta.cls}`}>
                           <Icon size={12} /> {statusLabel(o.status)}
                         </span>
-                        <div className="mt-1">
+                        <div className="mt-1 flex flex-wrap gap-1">
                           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${payMeta(o.payment_status).cls}`}>
                             {t(payMeta(o.payment_status).key, payMeta(o.payment_status).fallback)}
                           </span>
+                          {o.payment_method === 'invoice' && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-700 border-slate-200">
+                              {t('payment.methodInvoice', 'Faturalı satın alma')}
+                            </span>
+                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-right font-bold text-on-surface">{fmtMoney(o.total_price)}</td>
@@ -219,6 +225,11 @@ export default function AdminOrdersPage() {
             await updateOrderTracking(selected.id, carrier, number);
             setSelected({ ...selected, tracking_carrier: carrier, tracking_number: number });
           }}
+          onMarkPaid={async () => {
+            const ok = await markOrderPaid(selected.id);
+            const fresh = useAdminStore.getState().orders.find((x) => x.id === selected.id);
+            if (ok && fresh) setSelected(fresh);
+          }}
         />
       )}
     </div>
@@ -226,14 +237,17 @@ export default function AdminOrdersPage() {
 }
 
 function OrderDetailDrawer({
-  order, onClose, onStatusChange, onAddNote, onSetTracking,
+  order, onClose, onStatusChange, onAddNote, onSetTracking, onMarkPaid,
 }: {
   order: AdminOrder;
   onClose: () => void;
   onStatusChange: (s: AdminOrderStatus, note?: string) => Promise<void>;
   onAddNote: (note: string) => Promise<void>;
   onSetTracking: (carrier: string, number: string) => Promise<void>;
+  onMarkPaid: () => Promise<void>;
 }) {
+  const [confirmPaid, setConfirmPaid] = useState(false);
+  const [markingPaid, setMarkingPaid] = useState(false);
   const { t } = useTranslation();
   const [note, setNote] = useState('');
   const [carrier, setCarrier] = useState(order.tracking_carrier || '');
@@ -273,7 +287,11 @@ function OrderDetailDrawer({
               <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${payMeta(order.payment_status).cls}`}>
                 {t(payMeta(order.payment_status).key, payMeta(order.payment_status).fallback)}
               </span>
-              {order.payment_method && <span className="text-xs text-on-surface-variant">{order.payment_method}</span>}
+              {order.payment_method && (
+                <span className="text-xs text-on-surface-variant">
+                  {order.payment_method === 'invoice' ? t('payment.methodInvoice', 'Faturalı satın alma') : order.payment_method}
+                </span>
+              )}
               {order.paid_at && <span className="text-xs text-on-surface-variant">{fmtDate(order.paid_at)}</span>}
             </div>
             {order.payment_status !== 'paid' && order.status !== 'cancelled' && (
@@ -281,6 +299,30 @@ function OrderDetailDrawer({
                 {t('orders.pay.unpaidWarning', 'Bu siparişin ödemesi alınmadı. Kargolamadan önce ödemeyi kontrol edin.')}
               </div>
             )}
+            {order.payment_status !== 'paid' && order.status !== 'cancelled' && (
+              <button
+                type="button"
+                onClick={() => setConfirmPaid(true)}
+                disabled={markingPaid}
+                className="mt-2 h-9 px-3 rounded-lg border border-emerald-300 text-emerald-700 text-xs font-bold hover:bg-emerald-50 disabled:opacity-50"
+              >
+                {t('orders.pay.markPaid', 'Ödendi olarak işaretle')}
+              </button>
+            )}
+            <ConfirmDialog
+              open={confirmPaid}
+              tone="default"
+              title={t('orders.pay.markPaid', 'Ödendi olarak işaretle')}
+              description={t('orders.pay.markPaidConfirm', 'Bu siparişin ödemesinin hesabınıza ulaştığını onaylıyor musunuz?')}
+              confirmLabel={t('orders.pay.markPaid', 'Ödendi olarak işaretle')}
+              cancelLabel={t('common.cancel', 'Vazgeç')}
+              busy={markingPaid}
+              onCancel={() => setConfirmPaid(false)}
+              onConfirm={async () => {
+                setMarkingPaid(true);
+                try { await onMarkPaid(); } finally { setMarkingPaid(false); setConfirmPaid(false); }
+              }}
+            />
           </section>
 
           {/* Customer */}

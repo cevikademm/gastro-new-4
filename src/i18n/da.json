@@ -1585,7 +1585,9 @@
       "processing": "Betaling behandles",
       "failed": "Betaling mislykkedes",
       "refunded": "Refunderet",
-      "unpaidWarning": "Denne ordre er ikke betalt. Kontrollér betalingen før afsendelse."
+      "unpaidWarning": "Denne ordre er ikke betalt. Kontrollér betalingen før afsendelse.",
+      "markPaid": "Markér som betalt",
+      "markPaidConfirm": "Bekræfter du, at betalingen for denne ordre er gået ind på din konto?"
     },
     "myOrders": "Mine ordrer",
     "orderCount": "{{count}} ordrer",
@@ -2325,6 +2327,12 @@
   "checkout": {
     "salesPaused": "Onlinebestilling er midlertidigt utilgængelig. Kontakt os for at afgive din bestilling.",
     "priceChanged": "Prisen på en vare i din kurv er blevet opdateret. Opdater kurven, og prøv igen.",
+    "chooseMethod": "Vælg betalingsmetode",
+    "payOnline": "Betal online",
+    "payOnlineHint": "Kort, Klarna, Apple Pay, Google Pay med flere",
+    "orderWithInvoice": "Bestil med betalingspligt",
+    "invoiceSuccessTitle": "Din ordre er modtaget",
+    "invoiceSuccessDesc": "Vi gennemgår din ordre. Du modtager fakturaen pr. e-mail; forsendelse sker efter godkendelse.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

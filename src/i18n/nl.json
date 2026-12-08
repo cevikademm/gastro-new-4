@@ -1897,7 +1897,9 @@
       "processing": "Betaling in behandeling",
       "failed": "Betaling mislukt",
       "refunded": "Terugbetaald",
-      "unpaidWarning": "Deze bestelling is nog niet betaald. Controleer de betaling vóór verzending."
+      "unpaidWarning": "Deze bestelling is nog niet betaald. Controleer de betaling vóór verzending.",
+      "markPaid": "Als betaald markeren",
+      "markPaidConfirm": "Bevestigt u dat de betaling voor deze bestelling op uw rekening is ontvangen?"
     },
     "myOrders": "Mijn bestellingen",
     "orderCount": "{{count}} bestellingen",
@@ -3032,6 +3034,12 @@
   "checkout": {
     "salesPaused": "Online bestellen is tijdelijk niet beschikbaar. Neem contact met ons op voor uw bestelling.",
     "priceChanged": "De prijs van een artikel in uw winkelwagen is bijgewerkt. Vernieuw uw winkelwagen en probeer het opnieuw.",
+    "chooseMethod": "Kies een betaalmethode",
+    "payOnline": "Online betalen",
+    "payOnlineHint": "Kaart, Klarna, Apple Pay, Google Pay en meer",
+    "orderWithInvoice": "Bestellen met betalingsverplichting",
+    "invoiceSuccessTitle": "Uw bestelling is ontvangen",
+    "invoiceSuccessDesc": "Wij controleren uw bestelling. U ontvangt de factuur per e-mail; verzending volgt na goedkeuring.",
     "shipStandard": "Standaardverzending",
     "shipStandardEta": "3-5 werkdagen",
     "shipExpress": "Expreslevering",

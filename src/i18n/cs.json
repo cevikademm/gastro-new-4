@@ -1732,7 +1732,9 @@
       "processing": "Platba se zpracovává",
       "failed": "Platba selhala",
       "refunded": "Vráceno",
-      "unpaidWarning": "Tato objednávka nebyla zaplacena. Před odesláním zkontrolujte platbu."
+      "unpaidWarning": "Tato objednávka nebyla zaplacena. Před odesláním zkontrolujte platbu.",
+      "markPaid": "Označit jako zaplacené",
+      "markPaidConfirm": "Potvrzujete, že platba za tuto objednávku dorazila na váš účet?"
     },
     "myOrders": "Moje objednávky",
     "orderCount": "{{count}} objednávek",
@@ -2472,6 +2474,12 @@
   "checkout": {
     "salesPaused": "Online objednávky jsou dočasně nedostupné. Pro objednání nás prosím kontaktujte.",
     "priceChanged": "Cena jedné z položek v košíku byla aktualizována. Obnovte košík a zkuste to znovu.",
+    "chooseMethod": "Vyberte způsob platby",
+    "payOnline": "Zaplatit online",
+    "payOnlineHint": "Karta, Klarna, Apple Pay, Google Pay a další",
+    "orderWithInvoice": "Objednat s povinností platby",
+    "invoiceSuccessTitle": "Vaši objednávku jsme přijali",
+    "invoiceSuccessDesc": "Vaši objednávku kontrolujeme. Fakturu obdržíte e-mailem; zboží odešleme po schválení.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

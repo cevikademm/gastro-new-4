@@ -30,3 +30,19 @@ export async function createPaymentIntent(
     amount: typeof data.amount === "number" ? data.amount : undefined,
   };
 }
+
+/**
+ * "Kauf auf Rechnung" siparişinde işletmeye ve müşteriye bilgi e-postası tetikler.
+ * Hata siparişi geçersiz kılmaz — sessizce false döner.
+ */
+export async function notifyInvoiceOrder(orderId: string): Promise<boolean> {
+  if (!supabase) return false;
+  try {
+    const { data, error } = await supabase.functions.invoke("notify-invoice-order", {
+      body: { order_id: orderId },
+    });
+    return !error && !!data?.ok;
+  } catch {
+    return false;
+  }
+}

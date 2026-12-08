@@ -1897,7 +1897,9 @@
       "processing": "Zahlung in Bearbeitung",
       "failed": "Zahlung fehlgeschlagen",
       "refunded": "Erstattet",
-      "unpaidWarning": "Diese Bestellung ist noch nicht bezahlt. Bitte vor dem Versand die Zahlung prüfen."
+      "unpaidWarning": "Diese Bestellung ist noch nicht bezahlt. Bitte vor dem Versand die Zahlung prüfen.",
+      "markPaid": "Als bezahlt markieren",
+      "markPaidConfirm": "Bestätigen Sie, dass die Zahlung für diese Bestellung auf Ihrem Konto eingegangen ist?"
     },
     "myOrders": "Meine Bestellungen",
     "orderCount": "{{count}} Bestellungen",
@@ -3032,6 +3034,12 @@
   "checkout": {
     "salesPaused": "Die Online-Bestellung ist vorübergehend nicht verfügbar. Bitte kontaktieren Sie uns für Ihre Bestellung.",
     "priceChanged": "Der Preis eines Artikels in Ihrem Warenkorb wurde aktualisiert. Bitte aktualisieren Sie Ihren Warenkorb und versuchen Sie es erneut.",
+    "chooseMethod": "Zahlungsart wählen",
+    "payOnline": "Online bezahlen",
+    "payOnlineHint": "Karte, Klarna, Apple Pay, Google Pay und weitere",
+    "orderWithInvoice": "Zahlungspflichtig bestellen",
+    "invoiceSuccessTitle": "Ihre Bestellung ist eingegangen",
+    "invoiceSuccessDesc": "Wir prüfen Ihre Bestellung. Die Rechnung erhalten Sie per E-Mail; der Versand erfolgt nach Freigabe.",
     "shipStandard": "Standardversand",
     "shipStandardEta": "3-5 Werktage",
     "shipExpress": "Expresslieferung",

@@ -1732,7 +1732,9 @@
       "processing": "Betalning behandlas",
       "failed": "Betalning misslyckades",
       "refunded": "Återbetald",
-      "unpaidWarning": "Den här beställningen är inte betald. Kontrollera betalningen före leverans."
+      "unpaidWarning": "Den här beställningen är inte betald. Kontrollera betalningen före leverans.",
+      "markPaid": "Markera som betald",
+      "markPaidConfirm": "Bekräftar du att betalningen för den här beställningen har kommit in på ditt konto?"
     },
     "myOrders": "Mina beställningar",
     "orderCount": "{{count}} beställningar",
@@ -2472,6 +2474,12 @@
   "checkout": {
     "salesPaused": "Onlinebeställning är tillfälligt otillgänglig. Kontakta oss för att lägga din beställning.",
     "priceChanged": "Priset på en vara i din varukorg har uppdaterats. Uppdatera varukorgen och försök igen.",
+    "chooseMethod": "Välj betalningssätt",
+    "payOnline": "Betala online",
+    "payOnlineHint": "Kort, Klarna, Apple Pay, Google Pay med flera",
+    "orderWithInvoice": "Beställ med betalningsskyldighet",
+    "invoiceSuccessTitle": "Din beställning har tagits emot",
+    "invoiceSuccessDesc": "Vi granskar din beställning. Fakturan skickas via e-post; leverans sker efter godkännande.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

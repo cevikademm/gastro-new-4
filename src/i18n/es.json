@@ -1897,7 +1897,9 @@
       "processing": "Pago en proceso",
       "failed": "Pago fallido",
       "refunded": "Reembolsado",
-      "unpaidWarning": "Este pedido no se ha pagado. Compruebe el pago antes del envío."
+      "unpaidWarning": "Este pedido no se ha pagado. Compruebe el pago antes del envío.",
+      "markPaid": "Marcar como pagado",
+      "markPaidConfirm": "¿Confirma que el pago de este pedido ha llegado a su cuenta?"
     },
     "myOrders": "Mis pedidos",
     "orderCount": "{{count}} pedidos",
@@ -3032,6 +3034,12 @@
   "checkout": {
     "salesPaused": "Los pedidos en línea no están disponibles temporalmente. Póngase en contacto con nosotros para realizar su pedido.",
     "priceChanged": "El precio de un artículo de su carrito se ha actualizado. Actualice su carrito e inténtelo de nuevo.",
+    "chooseMethod": "Elija un método de pago",
+    "payOnline": "Pagar en línea",
+    "payOnlineHint": "Tarjeta, Klarna, Apple Pay, Google Pay y más",
+    "orderWithInvoice": "Pedido con obligación de pago",
+    "invoiceSuccessTitle": "Hemos recibido su pedido",
+    "invoiceSuccessDesc": "Estamos revisando su pedido. Recibirá la factura por correo electrónico; el envío se realiza tras la aprobación.",
     "shipStandard": "Envío estándar",
     "shipStandardEta": "3-5 días laborables",
     "shipExpress": "Entrega rápida",

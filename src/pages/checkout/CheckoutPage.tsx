@@ -6,14 +6,14 @@ import type { StripeElementsOptions } from '@stripe/stripe-js';
 import {
   Check, ChevronRight, ChevronLeft, MapPin, Truck, CreditCard,
   Package, ShieldCheck, Mail, Phone, User, Building2, Clock,
-  Loader2, AlertCircle, Lock,
+  Loader2, AlertCircle, Lock, FileText,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCartStore } from '../../stores/cartStore';
 import { useAuthStore } from '../../stores/authStore';
 import { useOrderStore, type OrderItem } from '../../stores/orderStore';
 import { stripePromise } from '../../lib/stripe';
-import { createPaymentIntent } from '../../lib/payment';
+import { createPaymentIntent, notifyInvoiceOrder } from '../../lib/payment';
 import { SALES_ENABLED } from '../../lib/salesConfig';
 
 type Step = 1 | 2 | 3;
@@ -142,6 +142,9 @@ export default function CheckoutPage() {
   const [paid, setPaid] = useState(false);
   /** Stripe'ın gerçekten çekeceği tutar (sunucudan). */
   const [chargeAmount, setChargeAmount] = useState<number | null>(null);
+  /** Ödeme yolu: çevrim içi (Stripe) ya da Kauf auf Rechnung. Müşteri seçene kadar sipariş oluşturulmaz. */
+  const [payMethod, setPayMethod] = useState<'online' | 'invoice' | null>(null);
+  const [invoiceDone, setInvoiceDone] = useState(false);
   const preparedRef = useRef(false);
 
   const subtotal = getTotal();
@@ -157,7 +160,7 @@ export default function CheckoutPage() {
     contact.address && contact.city && contact.postal;
 
   // Create the DB order + Stripe PaymentIntent, then mount the Payment Element.
-  const preparePayment = async () => {
+  const preparePayment = async (method: 'online' | 'invoice' = 'online') => {
     if (!SALES_ENABLED) return;
     if (!user) {
       setPrepareError(t('checkout.loginRequired', 'Ödeme yapmak için giriş yapmalısınız.'));
@@ -199,19 +202,30 @@ export default function CheckoutPage() {
         postal: contact.postal,
         city: contact.city,
         country: contact.country,
-      }, notes);
+      }, notes, method === 'invoice' ? 'invoice' : 'stripe');
       if (!order) {
         setPrepareError(
           errorCode === 'sales_paused'
             ? t('checkout.salesPaused', 'Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.')
             : errorCode === 'price_mismatch'
               ? t('checkout.priceChanged', 'Sepetinizdeki bir ürünün fiyatı güncellendi. Lütfen sepetinizi yenileyip tekrar deneyin.')
-              : t('checkout.orderFailed', 'Sipariş oluşturulamadı. Lütfen tekrar deneyin.'),
+              : errorCode === 'invoice_not_allowed'
+                ? t('payment.invoiceInfo', 'Faturalı satın alma yalnız onaylı işletme hesapları için geçerlidir.')
+                : t('checkout.orderFailed', 'Sipariş oluşturulamadı. Lütfen tekrar deneyin.'),
         );
         preparedRef.current = false;
         return;
       }
       setOrderNumber(order.order_number);
+
+      if (method === 'invoice') {
+        // Ödeme alınmaz: sipariş "ödeme bekliyor" olarak kalır, işletme onaylayıp fatura keser.
+        await notifyInvoiceOrder(order.id);
+        setInvoiceDone(true);
+        setPaid(true);
+        clearCart();
+        return;
+      }
 
       const { client_secret, amount } = await createPaymentIntent({ order_id: order.id });
       setChargeAmount(typeof amount === 'number' ? amount : null);
@@ -226,11 +240,15 @@ export default function CheckoutPage() {
 
   // Prepare payment once the user reaches step 3.
   useEffect(() => {
-    if (SALES_ENABLED && step === 3 && user && !clientSecret && !preparing && !preparedRef.current) {
-      preparePayment();
+    // Sipariş yalnız müşteri "çevrim içi ödeme"yi seçince oluşturulur (faturalı yol kendi butonuyla).
+    if (SALES_ENABLED && step === 3 && payMethod === 'online' && user && !clientSecret && !preparing && !preparedRef.current) {
+      preparePayment('online');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
+  }, [step, payMethod]);
+
+  /** Kauf auf Rechnung: yalnız onaylı işletme hesapları (sunucu da doğrular). */
+  const invoiceEligible = !!user && user.approved && ['b2b', 'admin'].includes(String(user.role).toLowerCase());
 
   const handlePaid = () => {
     setPaid(true);
@@ -269,14 +287,19 @@ export default function CheckoutPage() {
             <Check className="text-emerald-600" size={40} />
           </div>
           <h1 className="text-2xl font-bold text-slate-900">
-            {t('checkout.successTitle', 'Ödemeniz Alındı!')}
+            {invoiceDone
+              ? t('checkout.invoiceSuccessTitle', 'Siparişiniz alındı')
+              : t('checkout.successTitle', 'Ödemeniz Alındı!')}
           </h1>
           <p className="text-slate-500 mt-2">
-            {t('checkout.successDesc', 'Onay e-postası {{email}} adresine gönderildi.', { email: contact.email })}
+            {invoiceDone
+              ? t('checkout.invoiceSuccessDesc', 'Siparişinizi inceliyoruz. Faturanız e-posta ile gönderilecek; sevkiyat onaydan sonra yapılır.')
+              : t('checkout.successDesc', 'Onay e-postası {{email}} adresine gönderildi.', { email: contact.email })}
           </p>
           <div className="mt-6 p-4 bg-slate-50 rounded-xl text-left">
             <p className="text-xs text-slate-500">{t('checkout.orderNo', 'Sipariş No')}</p>
             <p className="font-mono font-bold text-slate-900">{orderNumber}</p>
+            {!invoiceDone && (<>
             <p className="text-xs text-slate-500 mt-3">{t('checkout.estDelivery', 'Tahmini Teslimat')}</p>
             <p className="font-semibold text-slate-900">
               {(() => {
@@ -284,6 +307,7 @@ export default function CheckoutPage() {
                 return opt ? t(opt.etaKey) : '';
               })()}
             </p>
+            </>)}
           </div>
           <div className="mt-6 flex gap-3">
             <Link to="/orders" className="flex-1 h-12 rounded-xl bg-brand-red text-white font-bold flex items-center justify-center">
@@ -441,6 +465,44 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
+                  {/* Ödeme yolu seçimi — sipariş oluşana kadar değiştirilebilir */}
+                  {user && SALES_ENABLED && !clientSecret && !preparing && (
+                    <div className="space-y-3 pb-4">
+                      <p className="text-sm font-semibold text-slate-700">{t('checkout.chooseMethod', 'Ödeme yöntemini seçin')}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => { setPrepareError(''); setPayMethod('online'); }}
+                          aria-pressed={payMethod === 'online'}
+                          className={`text-left p-4 rounded-xl border-2 transition ${payMethod === 'online' ? 'border-brand-red bg-red-50/40' : 'border-slate-200 hover:border-slate-300'}`}
+                        >
+                          <span className="flex items-center gap-2 font-bold text-slate-900"><CreditCard size={18} /> {t('checkout.payOnline', 'Çevrim içi öde')}</span>
+                          <span className="block text-xs text-slate-500 mt-1">{t('checkout.payOnlineHint', 'Kart, Klarna, Apple Pay, Google Pay ve diğerleri')}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { if (invoiceEligible) { setPrepareError(''); setPayMethod('invoice'); } }}
+                          disabled={!invoiceEligible}
+                          aria-disabled={!invoiceEligible}
+                          aria-pressed={payMethod === 'invoice'}
+                          className={`text-left p-4 rounded-xl border-2 transition disabled:opacity-60 disabled:cursor-not-allowed ${payMethod === 'invoice' ? 'border-brand-red bg-red-50/40' : 'border-slate-200 hover:border-slate-300'}`}
+                        >
+                          <span className="flex items-center gap-2 font-bold text-slate-900"><FileText size={18} /> {t('payment.methodInvoice', 'Faturalı satın alma')}</span>
+                          <span className="block text-xs text-slate-500 mt-1">{t('payment.invoiceInfo', 'Faturalı satın alma yalnız onaylı işletme hesapları için geçerlidir.')}</span>
+                        </button>
+                      </div>
+                      {payMethod === 'invoice' && invoiceEligible && (
+                        <button
+                          type="button"
+                          onClick={() => preparePayment('invoice')}
+                          className="w-full h-12 rounded-xl bg-brand-red text-white font-bold flex items-center justify-center gap-2 hover:opacity-95"
+                        >
+                          <FileText size={16} /> {`${t('checkout.orderWithInvoice', 'Ödeme yükümlülüğüyle sipariş ver')} · ${fmtEur(total)} €`}
+                        </button>
+                      )}
+                    </div>
+                  )}
+
                   {/* Preparing */}
                   {user && preparing && (
                     <div className="flex flex-col items-center gap-3 py-10 text-slate-500">
@@ -457,7 +519,7 @@ export default function CheckoutPage() {
                         <span>{prepareError}</span>
                       </div>
                       <button
-                        onClick={() => { preparedRef.current = false; setPrepareError(''); preparePayment(); }}
+                        onClick={() => { preparedRef.current = false; setPrepareError(''); preparePayment(payMethod === 'invoice' ? 'invoice' : 'online'); }}
                         className="h-11 px-6 rounded-xl bg-brand-red text-white font-bold inline-flex items-center gap-2"
                       >
                         {t('checkout.retry', 'Tekrar Dene')}

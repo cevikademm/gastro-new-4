@@ -1897,7 +1897,9 @@
       "processing": "Paiement en cours",
       "failed": "Paiement échoué",
       "refunded": "Remboursée",
-      "unpaidWarning": "Cette commande n'a pas été payée. Vérifiez le paiement avant l'expédition."
+      "unpaidWarning": "Cette commande n'a pas été payée. Vérifiez le paiement avant l'expédition.",
+      "markPaid": "Marquer comme payée",
+      "markPaidConfirm": "Confirmez-vous que le paiement de cette commande est arrivé sur votre compte ?"
     },
     "myOrders": "Mes commandes",
     "orderCount": "{{count}} commandes",
@@ -3032,6 +3034,12 @@
   "checkout": {
     "salesPaused": "La commande en ligne est temporairement indisponible. Veuillez nous contacter pour passer votre commande.",
     "priceChanged": "Le prix d'un article de votre panier a été mis à jour. Veuillez actualiser votre panier et réessayer.",
+    "chooseMethod": "Choisissez un mode de paiement",
+    "payOnline": "Payer en ligne",
+    "payOnlineHint": "Carte, Klarna, Apple Pay, Google Pay et autres",
+    "orderWithInvoice": "Commander avec obligation de paiement",
+    "invoiceSuccessTitle": "Votre commande a bien été reçue",
+    "invoiceSuccessDesc": "Nous vérifions votre commande. Vous recevrez la facture par e-mail ; l'expédition a lieu après validation.",
     "shipStandard": "Livraison standard",
     "shipStandardEta": "3-5 jours ouvrés",
     "shipExpress": "Livraison express",

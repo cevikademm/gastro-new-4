@@ -1897,7 +1897,9 @@
       "processing": "Ödeme işleniyor",
       "failed": "Ödeme başarısız",
       "refunded": "İade edildi",
-      "unpaidWarning": "Bu siparişin ödemesi alınmadı. Kargolamadan önce ödemeyi kontrol edin."
+      "unpaidWarning": "Bu siparişin ödemesi alınmadı. Kargolamadan önce ödemeyi kontrol edin.",
+      "markPaid": "Ödendi olarak işaretle",
+      "markPaidConfirm": "Bu siparişin ödemesinin hesabınıza ulaştığını onaylıyor musunuz?"
     },
     "myOrders": "Siparişlerim",
     "orderCount": "{{count}} sipariş",
@@ -3032,6 +3034,12 @@
   "checkout": {
     "salesPaused": "Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.",
     "priceChanged": "Sepetinizdeki bir ürünün fiyatı güncellendi. Lütfen sepetinizi yenileyip tekrar deneyin.",
+    "chooseMethod": "Ödeme yöntemini seçin",
+    "payOnline": "Çevrim içi öde",
+    "payOnlineHint": "Kart, Klarna, Apple Pay, Google Pay ve diğerleri",
+    "orderWithInvoice": "Ödeme yükümlülüğüyle sipariş ver",
+    "invoiceSuccessTitle": "Siparişiniz alındı",
+    "invoiceSuccessDesc": "Siparişinizi inceliyoruz. Faturanız e-posta ile gönderilecek; sevkiyat onaydan sonra yapılır.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

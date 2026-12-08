@@ -1897,7 +1897,9 @@
       "processing": "Payment processing",
       "failed": "Payment failed",
       "refunded": "Refunded",
-      "unpaidWarning": "This order has not been paid. Check the payment before shipping."
+      "unpaidWarning": "This order has not been paid. Check the payment before shipping.",
+      "markPaid": "Mark as paid",
+      "markPaidConfirm": "Do you confirm that the payment for this order has reached your account?"
     },
     "myOrders": "My Orders",
     "orderCount": "{{count}} orders",
@@ -3032,6 +3034,12 @@
   "checkout": {
     "salesPaused": "Online ordering is temporarily unavailable. Please contact us to place your order.",
     "priceChanged": "The price of an item in your cart has been updated. Please refresh your cart and try again.",
+    "chooseMethod": "Choose a payment method",
+    "payOnline": "Pay online",
+    "payOnlineHint": "Card, Klarna, Apple Pay, Google Pay and more",
+    "orderWithInvoice": "Place binding order",
+    "invoiceSuccessTitle": "Your order has been received",
+    "invoiceSuccessDesc": "We are reviewing your order. You will receive the invoice by email; shipping follows after approval.",
     "shipStandard": "Standard shipping",
     "shipStandardEta": "3-5 business days",
     "shipExpress": "Express Delivery",

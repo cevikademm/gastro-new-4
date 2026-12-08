@@ -55,6 +55,8 @@ interface AdminState {
   fetchAllOrders: () => Promise<void>;
   updateOrderStatus: (orderId: string, newStatus: AdminOrderStatus, note?: string) => Promise<boolean>;
   updateOrderTracking: (orderId: string, carrier: string, number: string) => Promise<boolean>;
+  /** Ödemeyi elle "alındı" işaretler (Kauf auf Rechnung / havale). */
+  markOrderPaid: (orderId: string) => Promise<boolean>;
   addOrderNote: (orderId: string, note: string) => Promise<boolean>;
 
   fetchAllUsers: () => Promise<void>;
@@ -92,6 +94,31 @@ export const useAdminStore = create<AdminState>((set, get) => ({
     }
 
     set({ orders: (data || []) as AdminOrder[], ordersLoading: false });
+  },
+
+  markOrderPaid: async (orderId) => {
+    if (!supabase) return false;
+    const prev = get().orders.find((o) => o.id === orderId);
+    const paidAt = new Date().toISOString();
+    const { error } = await supabase
+      .from('gastro_orders')
+      .update({ payment_status: 'paid', paid_at: paidAt })
+      .eq('id', orderId);
+    if (error) {
+      set({ error: error.message });
+      return false;
+    }
+    await supabase.from('gastro_order_events').insert({
+      order_id: orderId,
+      event_type: 'payment',
+      old_value: prev?.payment_status || null,
+      new_value: 'paid',
+      note: 'manuell',
+    });
+    set((s) => ({
+      orders: s.orders.map((o) => (o.id === orderId ? { ...o, payment_status: 'paid', paid_at: paidAt } : o)),
+    }));
+    return true;
   },
 
   updateOrderStatus: async (orderId, newStatus, note) => {

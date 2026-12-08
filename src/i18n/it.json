@@ -1732,7 +1732,9 @@
       "processing": "Pagamento in elaborazione",
       "failed": "Pagamento non riuscito",
       "refunded": "Rimborsato",
-      "unpaidWarning": "Questo ordine non è stato pagato. Verificare il pagamento prima della spedizione."
+      "unpaidWarning": "Questo ordine non è stato pagato. Verificare il pagamento prima della spedizione.",
+      "markPaid": "Segna come pagato",
+      "markPaidConfirm": "Confermate che il pagamento di questo ordine è arrivato sul vostro conto?"
     },
     "myOrders": "I miei ordini",
     "orderCount": "{{count}} ordini",
@@ -2472,6 +2474,12 @@
   "checkout": {
     "salesPaused": "Gli ordini online sono temporaneamente non disponibili. Contattateci per effettuare il vostro ordine.",
     "priceChanged": "Il prezzo di un articolo nel carrello è stato aggiornato. Aggiornate il carrello e riprovate.",
+    "chooseMethod": "Scegliete il metodo di pagamento",
+    "payOnline": "Paga online",
+    "payOnlineHint": "Carta, Klarna, Apple Pay, Google Pay e altri",
+    "orderWithInvoice": "Ordina con obbligo di pagamento",
+    "invoiceSuccessTitle": "Il vostro ordine è stato ricevuto",
+    "invoiceSuccessDesc": "Stiamo verificando il vostro ordine. Riceverete la fattura via e-mail; la spedizione avviene dopo l’approvazione.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
