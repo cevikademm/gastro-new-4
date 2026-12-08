@@ -77,6 +77,9 @@ farklı — çoğu ~%2,4 düşük, 252'si bu bandın da dışında. `scripts/dia
 "oranı koru" mantığıyla çalışıyor; bu mantık bu kurala aykırıdır ve API fiyatını
 birebir yazacak şekilde değiştirilmelidir. CombiSteel (3.561) ve HENDI (3.790)
 fiyatları API/veritabanı ile aynıdır.
+Diamond API üç fiyat alanı verir: `price.catalog`, `price.display` (şu an boş), `price.promo`.
+Bu 5.358 ürünün site fiyatı üçüyle de eşleşmiyor. Hangi alanın satış fiyatı olacağı
+kullanıcıya soruldu — karar gelmeden Diamond fiyatlarına dokunma.
 
 ## Projeye özgü kurallar — ihlal edilirse regresyon olur
 - **Domain: `https://www.2mcgastro.de`.** Tek kaynak `src/lib/seo.ts` → `SITE_URL`.
