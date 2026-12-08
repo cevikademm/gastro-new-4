@@ -71,15 +71,18 @@ BİREBİR odur.** Bu konuda çok katı kurallar vardır; istisna yoktur.
   sipariş reddedilir — bu davranış gevşetilmez.
 - Şüphede kal: fiyatı değiştirme, kullanıcıya sor.
 
-**Bilinen ihlal (08.12.2026 itibarıyla, düzeltilecek):** `products.json`'daki 5.358
-Diamond ürününün fiyatı Supabase `diamond_products.price_catalog` (API) değerinden
-farklı — çoğu ~%2,4 düşük, 252'si bu bandın da dışında. `scripts/diamond-nightly.mjs`
-"oranı koru" mantığıyla çalışıyor; bu mantık bu kurala aykırıdır ve API fiyatını
-birebir yazacak şekilde değiştirilmelidir. CombiSteel (3.561) ve HENDI (3.790)
-fiyatları API/veritabanı ile aynıdır.
-Diamond API üç fiyat alanı verir: `price.catalog`, `price.display` (şu an boş), `price.promo`.
-Bu 5.358 ürünün site fiyatı üçüyle de eşleşmiyor. Hangi alanın satış fiyatı olacağı
-kullanıcıya soruldu — karar gelmeden Diamond fiyatlarına dokunma.
+**Hangi API fiyatı:** Satış fiyatı, **firmanın kendi sitesinde gösterdiği fiyattır**
+(kullanıcı kararı, 08.12.2026). Diamond için bu `price.catalog` ("Katalog-Preis",
+diamond-eu.com'da doğrulandı). `price.promo` ve `price.display` satış fiyatı DEĞİLDİR.
+
+**08.12.2026 düzeltmesi:** `products.json`'daki 5.361 Diamond ürününün fiyatı
+`diamond_products.price_catalog` değerine çekildi (ortalama +%2,5; eskiden site ~%2,4
+düşüktü). `scripts/diamond-nightly.mjs` artık oran korumaz, API katalog fiyatını
+birebir yazar. CombiSteel (3.561) ve HENDI (3.790) zaten aynıydı.
+Açık kalan: (1) Excel'in tarihe çevirdiği 17 Diamond kodu (`1965-03-01 00:00:00` gibi)
+API ile eşleştirilemiyor, fiyatları doğrulanamadı; (2) `CGC/BF` için API'de fiyat yok;
+(3) `diamond_sync_runs` son kaydı 07.11.2026 — gece senkronu çalışmıyor olabilir,
+`diamond_products` o tarihten beri güncellenmemiş olabilir.
 
 ## Projeye özgü kurallar — ihlal edilirse regresyon olur
 - **Domain: `https://www.2mcgastro.de`.** Tek kaynak `src/lib/seo.ts` → `SITE_URL`.
@@ -136,10 +139,8 @@ Durum `docs/shopify/DURUM.md`'de; ajan her çalıştırmada oradan devam eder.
 ## Diamond gece senkronu (2026-11-07)
 `.github/workflows/diamond-nightly.yml` → her gece 01:17 UTC `scripts/diamond-nightly.mjs`.
 - Diamond API (aktif liste) ↔ Supabase `diamond_products` karşılaştırılır; `products.json`'daki
-  Diamond ürünlerinde **resim** güncellenir, **fiyat** Diamond katalog fiyatıyla aynı oranda
-  değişir (site fiyatı Diamond'ın ~%2,4 altında — oran korunur), listeden çıkanlar **silinir**.
-  ⚠️ Bu "oran korunur" davranışı yukarıdaki **FİYAT KURALI**'na aykırıdır — düzeltilecek;
-  yeni kodda bu mantığı örnek alma.
+  Diamond ürünlerinde **resim** güncellenir, **fiyat** Diamond API katalog fiyatına
+  **birebir** eşitlenir (FİYAT KURALI — oran/indirim yok), listeden çıkanlar **silinir**.
   Yeni Diamond ürünleri siteye **otomatik eklenmez** — rapora "yeni" olarak düşer.
 - Silinen ürünün `product_seo.discontinued_at` dolar → `/produkt/{slug}` kategoriye 301.
 - Rapor: `diamond_sync_runs` / `diamond_sync_changes` (migration 051) → `/admin/diamond-sync`

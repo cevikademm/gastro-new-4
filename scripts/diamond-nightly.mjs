@@ -7,8 +7,8 @@
  *      yeni ürünler (yalnız rapor — siteye otomatik eklenmez), listeden çıkanlar.
  *   3) src/data/products.json (sitenin kataloğu) içindeki Diamond ürünlerini günceller:
  *        - resim  → Diamond'ın güncel ilk görseli ('+' içeren adlar Diamond S3'te 403 → atlanır)
- *        - fiyat  → Diamond katalog fiyatı ne oranda değiştiyse site fiyatı da o oranda
- *                   (sitenin kendi indirimi/marjı korunur)
+ *        - fiyat  → Diamond API katalog fiyatı (price.catalog) BİREBİR kopyalanır
+ *                   (FİYAT KURALI, CLAUDE.md — oran/indirim/yuvarlama yok)
  *        - listeden çıkan ürün → katalogdan silinir
  *   4) Supabase: diamond_products upsert + listeden çıkanları sil;
  *      product_seo resim/fiyat eşitle, çıkanları discontinued_at (→ /produkt/... kategoriye 301).
@@ -250,12 +250,18 @@ async function main() {
       add(p.id, p.name, 'image', { old: p.img || null, new: newImg });
       p.img = newImg; imgUpdated++;
     }
-    const pc = priceChange.get(p.id);
-    if (pc && Number(p.price) > 0) {
-      const oldSite = Number(p.price);
-      const raw2 = oldSite * (pc.diamond_new / pc.diamond_old);
-      p.price = Number.isInteger(oldSite) ? Math.round(raw2) : Math.round(raw2 * 100) / 100;
-      Object.assign(pc, { site_old: oldSite, site_new: p.price });
+    // FİYAT KURALI (CLAUDE.md): site fiyatı = Diamond API katalog fiyatı, BİREBİR.
+    // Oran/indirim/yuvarlama yok — değer API'den kopyalanır.
+    const apiPrice = Number(f.row.price_catalog);
+    if (Number.isFinite(apiPrice) && apiPrice > 0 && Number(p.price) !== apiPrice) {
+      const oldSite = Number(p.price) || null;
+      const pc = priceChange.get(p.id);
+      if (pc) Object.assign(pc, { site_old: oldSite, site_new: apiPrice });
+      else add(p.id, p.name, 'price', {
+        diamond_old: oldSite, diamond_new: apiPrice, site_old: oldSite, site_new: apiPrice,
+        pct: oldSite ? +(((apiPrice / oldSite) - 1) * 100).toFixed(2) : null, reason: 'api_align',
+      });
+      p.price = apiPrice;
       priceUpdated++;
     }
     keep.push(p);
