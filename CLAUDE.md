@@ -58,6 +58,26 @@ npx vitest run   # testler (NOT: 5 dosya/9 test şu an kırık — miras)
 /admin/error-reports        → src/pages/admin/ErrorReportsPage.tsx (+ errorReports/*)
 ```
 
+## FİYAT KURALI — ESNETİLEMEZ (2026-12-08)
+Ürün verileri ve fiyatları üretici/tedarikçi firmaların **API'lerinden** çekilir.
+**API'den gelen fiyat neyse sitede gösterilen, sepete giren ve tahsil edilen fiyat
+BİREBİR odur.** Bu konuda çok katı kurallar vardır; istisna yoktur.
+- İndirim, zam, oran, yuvarlama, "X % altında" gibi türetilmiş fiyat **yasak**.
+- Fiyat elle düzenlenmez; `src/data/products.json` dahil hiçbir yerde API'den farklı
+  fiyat tutulmaz. Fiyat güncellemesi yalnız API senkronuyla gelir.
+- Yeni bir fiyat gösterim yolu, senkron betiği ya da içe aktarma yazarken fiyatı
+  API değerinden **kopyala**, hesaplama.
+- Kasa (create_gastro_order) fiyatı sunucuda doğrular; API fiyatıyla eşleşmeyen
+  sipariş reddedilir — bu davranış gevşetilmez.
+- Şüphede kal: fiyatı değiştirme, kullanıcıya sor.
+
+**Bilinen ihlal (08.12.2026 itibarıyla, düzeltilecek):** `products.json`'daki 5.358
+Diamond ürününün fiyatı Supabase `diamond_products.price_catalog` (API) değerinden
+farklı — çoğu ~%2,4 düşük, 252'si bu bandın da dışında. `scripts/diamond-nightly.mjs`
+"oranı koru" mantığıyla çalışıyor; bu mantık bu kurala aykırıdır ve API fiyatını
+birebir yazacak şekilde değiştirilmelidir. CombiSteel (3.561) ve HENDI (3.790)
+fiyatları API/veritabanı ile aynıdır.
+
 ## Projeye özgü kurallar — ihlal edilirse regresyon olur
 - **Domain: `https://www.2mcgastro.de`.** Tek kaynak `src/lib/seo.ts` → `SITE_URL`.
   `2mcgastro.com` **bize ait değil** (301 → `2mcgastro.eu/password`) — canonical,
@@ -115,6 +135,8 @@ Durum `docs/shopify/DURUM.md`'de; ajan her çalıştırmada oradan devam eder.
 - Diamond API (aktif liste) ↔ Supabase `diamond_products` karşılaştırılır; `products.json`'daki
   Diamond ürünlerinde **resim** güncellenir, **fiyat** Diamond katalog fiyatıyla aynı oranda
   değişir (site fiyatı Diamond'ın ~%2,4 altında — oran korunur), listeden çıkanlar **silinir**.
+  ⚠️ Bu "oran korunur" davranışı yukarıdaki **FİYAT KURALI**'na aykırıdır — düzeltilecek;
+  yeni kodda bu mantığı örnek alma.
   Yeni Diamond ürünleri siteye **otomatik eklenmez** — rapora "yeni" olarak düşer.
 - Silinen ürünün `product_seo.discontinued_at` dolar → `/produkt/{slug}` kategoriye 301.
 - Rapor: `diamond_sync_runs` / `diamond_sync_changes` (migration 051) → `/admin/diamond-sync`
