@@ -2315,6 +2315,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "Az online rendelés átmenetileg nem elérhető. Rendeléséhez kérjük, vegye fel velünk a kapcsolatot.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

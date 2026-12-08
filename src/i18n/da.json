@@ -2315,6 +2315,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "Onlinebestilling er midlertidigt utilgængelig. Kontakt os for at afgive din bestilling.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

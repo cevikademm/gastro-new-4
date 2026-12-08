@@ -3022,6 +3022,7 @@
     "seoDescription": "Expertenratgeber, Vergleiche und Tipps zu Großkücheneinrichtung, Geräteauswahl, HACCP-Konformität und Restaurantbetrieb."
   },
   "checkout": {
+    "salesPaused": "Die Online-Bestellung ist vorübergehend nicht verfügbar. Bitte kontaktieren Sie uns für Ihre Bestellung.",
     "shipStandard": "Standardversand",
     "shipStandardEta": "3-5 Werktage",
     "shipExpress": "Expresslieferung",

@@ -2462,6 +2462,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "Online objednávky jsou dočasně nedostupné. Pro objednání nás prosím kontaktujte.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

@@ -3022,6 +3022,7 @@
     "seoDescription": "Expertgidsen, vergelijkingen en tips over de inrichting van grootkeukens, apparatuurkeuze, HACCP-naleving en restaurantbeheer."
   },
   "checkout": {
+    "salesPaused": "Online bestellen is tijdelijk niet beschikbaar. Neem contact met ons op voor uw bestelling.",
     "shipStandard": "Standaardverzending",
     "shipStandardEta": "3-5 werkdagen",
     "shipExpress": "Expreslevering",

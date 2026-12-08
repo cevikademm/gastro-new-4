@@ -3022,6 +3022,7 @@
     "seoDescription": "Guías expertas, comparativas y consejos sobre montaje de cocinas industriales, selección de equipos, cumplimiento del HACCP y gestión de restaurantes."
   },
   "checkout": {
+    "salesPaused": "Los pedidos en línea no están disponibles temporalmente. Póngase en contacto con nosotros para realizar su pedido.",
     "shipStandard": "Envío estándar",
     "shipStandardEta": "3-5 días laborables",
     "shipExpress": "Entrega rápida",

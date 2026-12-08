@@ -3022,6 +3022,7 @@
     "seoDescription": "Guides d'experts, comparatifs et astuces sur l'installation de cuisines professionnelles, le choix des équipements, la conformité HACCP et la gestion de restaurant."
   },
   "checkout": {
+    "salesPaused": "La commande en ligne est temporairement indisponible. Veuillez nous contacter pour passer votre commande.",
     "shipStandard": "Livraison standard",
     "shipStandardEta": "3-5 jours ouvrés",
     "shipExpress": "Livraison express",

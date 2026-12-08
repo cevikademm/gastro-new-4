@@ -3022,6 +3022,7 @@
     "seoDescription": "Expert guides, comparisons and tips on commercial kitchen setup, equipment selection, HACCP compliance and restaurant operations."
   },
   "checkout": {
+    "salesPaused": "Online ordering is temporarily unavailable. Please contact us to place your order.",
     "shipStandard": "Standard shipping",
     "shipStandardEta": "3-5 business days",
     "shipExpress": "Express Delivery",

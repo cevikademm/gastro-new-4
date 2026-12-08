@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { useTranslation } from 'react-i18next';
 import { stripePromise } from '../../lib/stripe';
+import { SALES_ENABLED } from '../../lib/salesConfig';
 import {
   CheckCircle, CreditCard, Shield, Zap, Building, X,
   Truck, Clock, MapPin, Package, BadgeCheck, Banknote,
@@ -67,6 +68,7 @@ function CheckoutForm({ plan, paymentMethod, onSuccess, onCancel }: { plan: type
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!SALES_ENABLED) return;
     if (!stripe || !elements) return;
 
     setLoading(true);
@@ -188,9 +190,15 @@ function CheckoutForm({ plan, paymentMethod, onSuccess, onCancel }: { plan: type
             <span>{t('payment.securePayment')}</span>
           </div>
 
+          {!SALES_ENABLED && (
+            <p className="text-xs text-amber-800 bg-amber-50 px-3 py-2 rounded-lg" role="status">
+              {t('checkout.salesPaused', 'Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.')}
+            </p>
+          )}
           <button
             type="submit"
-            disabled={loading || (paymentMethod === 'card' && !stripe)}
+            disabled={!SALES_ENABLED || loading || (paymentMethod === 'card' && !stripe)}
+            aria-disabled={!SALES_ENABLED}
             className="w-full brushed-metal text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:opacity-90 transition-all disabled:opacity-50"
           >
             {loading ? (

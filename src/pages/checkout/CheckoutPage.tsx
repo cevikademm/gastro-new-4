@@ -14,6 +14,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useOrderStore, type OrderItem } from '../../stores/orderStore';
 import { stripePromise } from '../../lib/stripe';
 import { createPaymentIntent } from '../../lib/payment';
+import { SALES_ENABLED } from '../../lib/salesConfig';
 
 type Step = 1 | 2 | 3;
 
@@ -152,6 +153,7 @@ export default function CheckoutPage() {
 
   // Create the DB order + Stripe PaymentIntent, then mount the Payment Element.
   const preparePayment = async () => {
+    if (!SALES_ENABLED) return;
     if (!user) {
       setPrepareError(t('checkout.loginRequired', 'Ödeme yapmak için giriş yapmalısınız.'));
       return;
@@ -209,7 +211,7 @@ export default function CheckoutPage() {
 
   // Prepare payment once the user reaches step 3.
   useEffect(() => {
-    if (step === 3 && user && !clientSecret && !preparing && !preparedRef.current) {
+    if (SALES_ENABLED && step === 3 && user && !clientSecret && !preparing && !preparedRef.current) {
       preparePayment();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -402,6 +404,24 @@ export default function CheckoutPage() {
                         className="h-11 px-6 rounded-xl bg-brand-red text-white font-bold inline-flex items-center gap-2"
                       >
                         {t('checkout.goLogin', 'Giriş Yap')}
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Satış kapalı: buton görünür ama pasif, ödeme başlatılmaz */}
+                  {user && !SALES_ENABLED && (
+                    <div className="space-y-4 py-4">
+                      <div className="flex items-start gap-2 bg-amber-50 text-amber-800 px-4 py-3 rounded-xl text-sm" role="status">
+                        <AlertCircle size={16} className="flex-shrink-0 mt-0.5" />
+                        <span>{t('checkout.salesPaused', 'Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.')}</span>
+                      </div>
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        className="w-full h-12 rounded-xl bg-slate-300 text-slate-500 font-bold flex items-center justify-center gap-2 cursor-not-allowed"
+                      >
+                        <Lock size={16} /> {t('checkout.payNow', 'Güvenli Öde')}
                       </button>
                     </div>
                   )}

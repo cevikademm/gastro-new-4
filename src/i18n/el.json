@@ -2462,6 +2462,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "Οι ηλεκτρονικές παραγγελίες δεν είναι προσωρινά διαθέσιμες. Επικοινωνήστε μαζί μας για την παραγγελία σας.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

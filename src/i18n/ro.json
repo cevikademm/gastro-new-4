@@ -2462,6 +2462,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "Comenzile online sunt temporar indisponibile. Vă rugăm să ne contactați pentru comanda dumneavoastră.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

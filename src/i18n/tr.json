@@ -3022,6 +3022,7 @@
     "seoDescription": "Endüstriyel mutfak kurulumu, ekipman seçimi, HACCP uyumu ve restoran işletmeciliği üzerine uzman rehberler, karşılaştırmalar ve ipuçları."
   },
   "checkout": {
+    "salesPaused": "Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

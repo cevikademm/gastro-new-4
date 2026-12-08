@@ -2462,6 +2462,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "As encomendas online estão temporariamente indisponíveis. Contacte-nos para efetuar a sua encomenda.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

@@ -2462,6 +2462,7 @@
     "viewAll": "Tümünü Gör"
   },
   "checkout": {
+    "salesPaused": "Zamówienia online są tymczasowo niedostępne. Prosimy o kontakt w celu złożenia zamówienia.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",

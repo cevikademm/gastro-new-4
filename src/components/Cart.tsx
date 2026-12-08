@@ -12,6 +12,7 @@ import {
 import { useAuthStore } from '../stores/authStore';
 import { EmptyState, EmptyCartIllustration } from './illustrations/EmptyState';
 import { COMPANY_INFO } from '../lib/companyInfo';
+import { SALES_ENABLED } from '../lib/salesConfig';
 import { buildAngebotPdf, type DocLine } from '../lib/angebotPdf';
 
 function ProductImage({ src, alt }: { src: string; alt: string }) {
@@ -393,11 +394,18 @@ export default function Cart() {
             <span>{formatPrice(totalPrice * 1.19)}</span>
           </div>
           <button
-            onClick={() => navigate('/checkout')}
-            className="mt-2 w-full bg-[#DC2626] hover:bg-[#991B1B] text-white px-5 py-3 rounded-lg font-headline font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm"
+            onClick={() => { if (SALES_ENABLED) navigate('/checkout'); }}
+            disabled={!SALES_ENABLED}
+            aria-disabled={!SALES_ENABLED}
+            className="mt-2 w-full bg-[#DC2626] hover:bg-[#991B1B] text-white px-5 py-3 rounded-lg font-headline font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none"
           >
             <Package size={16} /> {t('cart.checkout', 'Ödemeye Git')}
           </button>
+          {!SALES_ENABLED && (
+            <p className="text-xs text-on-surface-variant text-center" role="status">
+              {t('checkout.salesPaused', 'Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.')}
+            </p>
+          )}
         </div>
       </div>
 
