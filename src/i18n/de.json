@@ -1891,6 +1891,14 @@
     "shippingPromptMessage": "Versandkosten (€) — werden dem Angebot als Position hinzugefügt:"
   },
   "orders": {
+    "pay": {
+      "paid": "Bezahlt",
+      "pending": "Zahlung ausstehend",
+      "processing": "Zahlung in Bearbeitung",
+      "failed": "Zahlung fehlgeschlagen",
+      "refunded": "Erstattet",
+      "unpaidWarning": "Diese Bestellung ist noch nicht bezahlt. Bitte vor dem Versand die Zahlung prüfen."
+    },
     "myOrders": "Meine Bestellungen",
     "orderCount": "{{count}} Bestellungen",
     "newOrder": "Neue Bestellung",
@@ -3023,6 +3031,7 @@
   },
   "checkout": {
     "salesPaused": "Die Online-Bestellung ist vorübergehend nicht verfügbar. Bitte kontaktieren Sie uns für Ihre Bestellung.",
+    "priceChanged": "Der Preis eines Artikels in Ihrem Warenkorb wurde aktualisiert. Bitte aktualisieren Sie Ihren Warenkorb und versuchen Sie es erneut.",
     "shipStandard": "Standardversand",
     "shipStandardEta": "3-5 Werktage",
     "shipExpress": "Expresslieferung",
@@ -3070,7 +3079,7 @@
     "summary": "Bestellübersicht",
     "subtotal": "Zwischensumme",
     "shippingLabel": "Versand",
-    "vat": "MwSt. (20 %)",
+    "vat": "MwSt. (19 %)",
     "total": "Gesamt",
     "agreeCancellation": "Ich habe die Widerrufsbelehrung zur Kenntnis genommen",
     "agreePrivacy": "Ich habe die Datenschutzerklärung zur Kenntnis genommen",

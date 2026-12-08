@@ -1726,6 +1726,14 @@
     "vatNote": "KDV ve nakliye sonraki adımda."
   },
   "orders": {
+    "pay": {
+      "paid": "Pago",
+      "pending": "Pagamento pendente",
+      "processing": "Pagamento em processamento",
+      "failed": "Pagamento falhado",
+      "refunded": "Reembolsado",
+      "unpaidWarning": "Esta encomenda não foi paga. Verifique o pagamento antes do envio."
+    },
     "myOrders": "Os meus pedidos",
     "orderCount": "{{count}} pedidos",
     "newOrder": "Novo pedido",
@@ -2463,6 +2471,7 @@
   },
   "checkout": {
     "salesPaused": "As encomendas online estão temporariamente indisponíveis. Contacte-nos para efetuar a sua encomenda.",
+    "priceChanged": "O preço de um artigo no seu carrinho foi atualizado. Atualize o carrinho e tente novamente.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
@@ -2473,7 +2482,7 @@
     "secureNote": "Stripe ile 256-bit SSL şifreli, PCI-DSS uyumlu ödeme",
     "processing": "İşleniyor...",
     "payNow": "Güvenli Öde",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Alemanha",
     "loginRequired": "Ödeme yapmak için giriş yapmalısınız.",
     "notesDelivery": "Teslimat",
     "notesPhone": "Tel",
@@ -2510,7 +2519,7 @@
     "summary": "Sipariş Özeti",
     "subtotal": "Ara Toplam",
     "shippingLabel": "Kargo",
-    "vat": "KDV (%20)",
+    "vat": "IVA (19%)",
     "total": "Toplam",
     "agreeCancellation": "Ich habe die Widerrufsbelehrung zur Kenntnis genommen",
     "agreePrivacy": "Ich habe die Datenschutzerklärung zur Kenntnis genommen",

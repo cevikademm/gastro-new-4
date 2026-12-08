@@ -21,6 +21,13 @@ export interface AdminOrder {
   tracking_number: string | null;
   tracking_carrier: string | null;
   payment_status: string | null;
+  payment_method?: string | null;
+  paid_at?: string | null;
+  subtotal?: number | null;
+  tax?: number | null;
+  shipping_cost?: number | null;
+  shipping_method?: string | null;
+  priced_by_server?: boolean | null;
   created_at: string;
   updated_at: string;
   profile?: { full_name: string | null; company: string | null; email: string | null } | null;

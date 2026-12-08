@@ -1579,6 +1579,14 @@
     "vatNote": "KDV ve nakliye sonraki adımda."
   },
   "orders": {
+    "pay": {
+      "paid": "Fizetve",
+      "pending": "Fizetésre vár",
+      "processing": "Fizetés feldolgozás alatt",
+      "failed": "Sikertelen fizetés",
+      "refunded": "Visszatérítve",
+      "unpaidWarning": "Ezt a rendelést még nem fizették ki. Szállítás előtt ellenőrizze a fizetést."
+    },
     "myOrders": "Rendeléseim",
     "orderCount": "{{count}} rendelés",
     "newOrder": "Új rendelés",
@@ -2316,6 +2324,7 @@
   },
   "checkout": {
     "salesPaused": "Az online rendelés átmenetileg nem elérhető. Rendeléséhez kérjük, vegye fel velünk a kapcsolatot.",
+    "priceChanged": "A kosarában lévő egyik termék ára frissült. Kérjük, frissítse a kosarat, és próbálja újra.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
@@ -2326,7 +2335,7 @@
     "secureNote": "Stripe ile 256-bit SSL şifreli, PCI-DSS uyumlu ödeme",
     "processing": "İşleniyor...",
     "payNow": "Güvenli Öde",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Németország",
     "loginRequired": "Ödeme yapmak için giriş yapmalısınız.",
     "notesDelivery": "Teslimat",
     "notesPhone": "Tel",
@@ -2363,7 +2372,7 @@
     "summary": "Sipariş Özeti",
     "subtotal": "Ara Toplam",
     "shippingLabel": "Kargo",
-    "vat": "KDV (%20)",
+    "vat": "ÁFA (19%)",
     "total": "Toplam",
     "agreeCancellation": "Ich habe die Widerrufsbelehrung zur Kenntnis genommen",
     "agreePrivacy": "Ich habe die Datenschutzerklärung zur Kenntnis genommen",

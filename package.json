@@ -18,6 +18,7 @@
     "blog:new": "node scripts/new-blog-post.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
+    "prices:sync": "node scripts/sync-site-prices.mjs",
     "lint": "tsc --noEmit",
     "lint:seo": "tsc -p tsconfig.seo.json",
     "shopify:preflight": "node scripts/shopify/preflight.mjs --json docs/shopify/envanter.json",

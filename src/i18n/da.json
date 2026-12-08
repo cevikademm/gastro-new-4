@@ -1579,6 +1579,14 @@
     "vatNote": "KDV ve nakliye sonraki adımda."
   },
   "orders": {
+    "pay": {
+      "paid": "Betalt",
+      "pending": "Afventer betaling",
+      "processing": "Betaling behandles",
+      "failed": "Betaling mislykkedes",
+      "refunded": "Refunderet",
+      "unpaidWarning": "Denne ordre er ikke betalt. Kontrollér betalingen før afsendelse."
+    },
     "myOrders": "Mine ordrer",
     "orderCount": "{{count}} ordrer",
     "newOrder": "Ny ordre",
@@ -2316,6 +2324,7 @@
   },
   "checkout": {
     "salesPaused": "Onlinebestilling er midlertidigt utilgængelig. Kontakt os for at afgive din bestilling.",
+    "priceChanged": "Prisen på en vare i din kurv er blevet opdateret. Opdater kurven, og prøv igen.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
@@ -2326,7 +2335,7 @@
     "secureNote": "Stripe ile 256-bit SSL şifreli, PCI-DSS uyumlu ödeme",
     "processing": "İşleniyor...",
     "payNow": "Güvenli Öde",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Tyskland",
     "loginRequired": "Ödeme yapmak için giriş yapmalısınız.",
     "notesDelivery": "Teslimat",
     "notesPhone": "Tel",
@@ -2363,7 +2372,7 @@
     "summary": "Sipariş Özeti",
     "subtotal": "Ara Toplam",
     "shippingLabel": "Kargo",
-    "vat": "KDV (%20)",
+    "vat": "Moms (19 %)",
     "total": "Toplam",
     "agreeCancellation": "Ich habe die Widerrufsbelehrung zur Kenntnis genommen",
     "agreePrivacy": "Ich habe die Datenschutzerklärung zur Kenntnis genommen",

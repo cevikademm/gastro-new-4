@@ -1,14 +1,15 @@
 import { supabase } from "./supabase";
 
 export interface CreatePaymentIntentParams {
+  /** Tutar GÖNDERİLMEZ — sunucu siparişten (subtotal + kargo + KDV) hesaplar. */
   order_id: string;
-  amount: number;
-  currency?: string;
 }
 
 export interface CreatePaymentIntentResult {
   client_secret: string;
   payment_intent_id: string;
+  /** Stripe'ın çekeceği tutar (EUR) — ödeme butonunda gösterilir. */
+  amount?: number;
 }
 
 export async function createPaymentIntent(
@@ -17,7 +18,7 @@ export async function createPaymentIntent(
   if (!supabase) throw new Error("Supabase client not initialized");
 
   const { data, error } = await supabase.functions.invoke("create-payment-intent", {
-    body: params,
+    body: { order_id: params.order_id },
   });
 
   if (error) throw new Error(error.message);
@@ -26,5 +27,6 @@ export async function createPaymentIntent(
   return {
     client_secret: data.client_secret,
     payment_intent_id: data.payment_intent_id,
+    amount: typeof data.amount === "number" ? data.amount : undefined,
   };
 }

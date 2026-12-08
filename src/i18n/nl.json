@@ -1891,6 +1891,14 @@
     "shippingPromptMessage": "Verzendkosten (€) — worden als post aan de offerte toegevoegd:"
   },
   "orders": {
+    "pay": {
+      "paid": "Betaald",
+      "pending": "Betaling in afwachting",
+      "processing": "Betaling in behandeling",
+      "failed": "Betaling mislukt",
+      "refunded": "Terugbetaald",
+      "unpaidWarning": "Deze bestelling is nog niet betaald. Controleer de betaling vóór verzending."
+    },
     "myOrders": "Mijn bestellingen",
     "orderCount": "{{count}} bestellingen",
     "newOrder": "Nieuwe bestelling",
@@ -3023,6 +3031,7 @@
   },
   "checkout": {
     "salesPaused": "Online bestellen is tijdelijk niet beschikbaar. Neem contact met ons op voor uw bestelling.",
+    "priceChanged": "De prijs van een artikel in uw winkelwagen is bijgewerkt. Vernieuw uw winkelwagen en probeer het opnieuw.",
     "shipStandard": "Standaardverzending",
     "shipStandardEta": "3-5 werkdagen",
     "shipExpress": "Expreslevering",
@@ -3033,7 +3042,7 @@
     "secureNote": "256-bits SSL-versleutelde, PCI-DSS-conforme betaling via Stripe",
     "processing": "Wordt verwerkt...",
     "payNow": "Veilig betalen",
-    "defaultCountry": "Nederland",
+    "defaultCountry": "Duitsland",
     "loginRequired": "U moet aangemeld zijn om te kunnen betalen.",
     "notesDelivery": "Levering",
     "notesPhone": "Tel",

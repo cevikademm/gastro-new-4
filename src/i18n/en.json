@@ -1891,6 +1891,14 @@
     "shippingPromptMessage": "Shipping cost (€) — will be added to the quote as a line item:"
   },
   "orders": {
+    "pay": {
+      "paid": "Paid",
+      "pending": "Payment pending",
+      "processing": "Payment processing",
+      "failed": "Payment failed",
+      "refunded": "Refunded",
+      "unpaidWarning": "This order has not been paid. Check the payment before shipping."
+    },
     "myOrders": "My Orders",
     "orderCount": "{{count}} orders",
     "newOrder": "New Order",
@@ -3023,6 +3031,7 @@
   },
   "checkout": {
     "salesPaused": "Online ordering is temporarily unavailable. Please contact us to place your order.",
+    "priceChanged": "The price of an item in your cart has been updated. Please refresh your cart and try again.",
     "shipStandard": "Standard shipping",
     "shipStandardEta": "3-5 business days",
     "shipExpress": "Express Delivery",
@@ -3033,7 +3042,7 @@
     "secureNote": "256-bit SSL, PCI-DSS compliant payment powered by Stripe",
     "processing": "Processing...",
     "payNow": "Pay securely",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Germany",
     "loginRequired": "You must sign in to complete payment.",
     "notesDelivery": "Delivery",
     "notesPhone": "Tel",
@@ -3070,7 +3079,7 @@
     "summary": "Order Summary",
     "subtotal": "Subtotal",
     "shippingLabel": "Shipping",
-    "vat": "VAT (20%)",
+    "vat": "VAT (19%)",
     "total": "Total",
     "agreeCancellation": "I acknowledge the cancellation policy",
     "agreePrivacy": "I acknowledge the privacy policy",

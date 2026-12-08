@@ -1891,6 +1891,14 @@
     "shippingPromptMessage": "Nakliye gideri (€) — teklife kalem olarak eklenecek:"
   },
   "orders": {
+    "pay": {
+      "paid": "Ödendi",
+      "pending": "Ödeme bekliyor",
+      "processing": "Ödeme işleniyor",
+      "failed": "Ödeme başarısız",
+      "refunded": "İade edildi",
+      "unpaidWarning": "Bu siparişin ödemesi alınmadı. Kargolamadan önce ödemeyi kontrol edin."
+    },
     "myOrders": "Siparişlerim",
     "orderCount": "{{count}} sipariş",
     "newOrder": "Yeni Sipariş",
@@ -3023,6 +3031,7 @@
   },
   "checkout": {
     "salesPaused": "Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.",
+    "priceChanged": "Sepetinizdeki bir ürünün fiyatı güncellendi. Lütfen sepetinizi yenileyip tekrar deneyin.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
@@ -3033,7 +3042,7 @@
     "secureNote": "Stripe ile 256-bit SSL şifreli, PCI-DSS uyumlu ödeme",
     "processing": "İşleniyor...",
     "payNow": "Güvenli Öde",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Almanya",
     "loginRequired": "Ödeme yapmak için giriş yapmalısınız.",
     "notesDelivery": "Teslimat",
     "notesPhone": "Tel",
@@ -3070,7 +3079,7 @@
     "summary": "Sipariş Özeti",
     "subtotal": "Ara Toplam",
     "shippingLabel": "Kargo",
-    "vat": "KDV (%20)",
+    "vat": "KDV (%19)",
     "total": "Toplam",
     "agreeCancellation": "Cayma hakkı bilgilendirmesini okudum",
     "agreePrivacy": "Gizlilik politikasını okudum",

@@ -4,6 +4,7 @@ import {
   CreditCard, Wallet, FileText, Banknote, Building, Zap, AlertCircle,
 } from 'lucide-react';
 import { getAvailablePaymentMethods } from '../../lib/b2b-payments';
+import { COMPANY_INFO } from '../../lib/companyInfo';
 import { validateIBAN, validateBIC, formatIBAN } from '../../lib/iban';
 
 interface PaymentMethodSelectorProps {
@@ -227,11 +228,11 @@ export default function PaymentMethodSelector({
           <div className="bg-white rounded-lg p-3 text-xs space-y-1">
             <div className="flex justify-between">
               <span className="text-slate-500">Bank:</span>
-              <span className="font-mono text-slate-900">2MC Gastro Bank</span>
+              <span className="font-mono text-slate-900">{COMPANY_INFO.bank.name}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">IBAN:</span>
-              <span className="font-mono text-slate-900">DE89 3704 0044 0532 0130 00</span>
+              <span className="font-mono text-slate-900">{COMPANY_INFO.bank.iban}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Reference:</span>

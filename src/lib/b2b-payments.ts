@@ -4,6 +4,7 @@
  */
 
 import type { Order } from '../stores/orderStore';
+import { COMPANY_INFO } from './companyInfo';
 
 export interface PaymentMethod {
   id: string;
@@ -80,10 +81,10 @@ export function createSEPAPayment(iban: string, bic?: string): SEPAPayment {
 export function createBankTransferPayment(order: Order): BankTransferDetails {
   return {
     orderId: order.id,
-    bankName: '2MC Gastro Bank',
-    accountHolder: 'Metehan Cevik',
-    iban: 'DE89 3704 0044 0532 0130 00',
-    bic: 'COBADEFF',
+    bankName: COMPANY_INFO.bank.name,
+    accountHolder: COMPANY_INFO.bank.holder,
+    iban: COMPANY_INFO.bank.iban,
+    bic: COMPANY_INFO.bank.bic,
     amount: order.total_price,
     currency: 'EUR',
     reference: order.order_number,

@@ -1891,6 +1891,14 @@
     "shippingPromptMessage": "Frais de transport (€) — seront ajoutés en ligne au devis :"
   },
   "orders": {
+    "pay": {
+      "paid": "Payée",
+      "pending": "Paiement en attente",
+      "processing": "Paiement en cours",
+      "failed": "Paiement échoué",
+      "refunded": "Remboursée",
+      "unpaidWarning": "Cette commande n'a pas été payée. Vérifiez le paiement avant l'expédition."
+    },
     "myOrders": "Mes commandes",
     "orderCount": "{{count}} commandes",
     "newOrder": "Nouvelle commande",
@@ -3023,6 +3031,7 @@
   },
   "checkout": {
     "salesPaused": "La commande en ligne est temporairement indisponible. Veuillez nous contacter pour passer votre commande.",
+    "priceChanged": "Le prix d'un article de votre panier a été mis à jour. Veuillez actualiser votre panier et réessayer.",
     "shipStandard": "Livraison standard",
     "shipStandardEta": "3-5 jours ouvrés",
     "shipExpress": "Livraison express",
@@ -3033,7 +3042,7 @@
     "secureNote": "Paiement chiffré SSL 256 bits, conforme PCI-DSS, propulsé par Stripe",
     "processing": "Traitement en cours…",
     "payNow": "Paiement sécurisé",
-    "defaultCountry": "Turquie",
+    "defaultCountry": "Allemagne",
     "loginRequired": "Vous devez être connecté pour finaliser le paiement.",
     "notesDelivery": "Livraison",
     "notesPhone": "Tél",
@@ -3070,7 +3079,7 @@
     "summary": "Récapitulatif de commande",
     "subtotal": "Sous-total",
     "shippingLabel": "Expédition",
-    "vat": "TVA (20 %)",
+    "vat": "TVA (19 %)",
     "total": "Total",
     "agreeCancellation": "J'ai pris connaissance des informations sur le droit de rétractation",
     "agreePrivacy": "J'ai pris connaissance de la politique de confidentialité",

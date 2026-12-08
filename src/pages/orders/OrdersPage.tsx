@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useOrderStore, getUserInfo, type Order, type OrderItem } from '../../stores/orderStore';
+import { useOrderStore, getUserInfo, orderTotals, type Order, type OrderItem } from '../../stores/orderStore';
 import { useAuthStore } from '../../stores/authStore';
 import { useEquipmentStore } from '../../stores/equipmentStore';
 import {
@@ -222,7 +222,7 @@ export default function OrdersPage() {
                 {/* Price */}
                 <div className="md:w-[120px] md:text-right">
                   <p className="font-mono font-black text-on-surface">{formatPrice(order.total_price)}</p>
-                  <p className="text-[10px] text-on-surface-variant">{t('common.vatIncluded')}: {formatPrice(order.total_price * 1.19)}</p>
+                  <p className="text-[10px] text-on-surface-variant">{t('common.vatIncluded')}: {formatPrice(orderTotals(order).gross)}</p>
                 </div>
 
                 {/* Status */}
@@ -300,11 +300,11 @@ export default function OrdersPage() {
                       </div>
                       <div className="text-right">
                         <span className="text-on-surface-variant text-xs">{t('common.vat')}: </span>
-                        <span className="font-mono">{formatPrice(order.total_price * 0.19)}</span>
+                        <span className="font-mono">{formatPrice(orderTotals(order).tax)}</span>
                       </div>
                       <div className="text-right font-bold text-primary">
                         <span className="text-xs">{t('common.total')}: </span>
-                        <span className="font-mono text-base">{formatPrice(order.total_price * 1.19)}</span>
+                        <span className="font-mono text-base">{formatPrice(orderTotals(order).gross)}</span>
                       </div>
                     </div>
                   </div>

@@ -1891,6 +1891,14 @@
     "shippingPromptMessage": "Gastos de envío (€) — se añadirán como línea al presupuesto:"
   },
   "orders": {
+    "pay": {
+      "paid": "Pagado",
+      "pending": "Pago pendiente",
+      "processing": "Pago en proceso",
+      "failed": "Pago fallido",
+      "refunded": "Reembolsado",
+      "unpaidWarning": "Este pedido no se ha pagado. Compruebe el pago antes del envío."
+    },
     "myOrders": "Mis pedidos",
     "orderCount": "{{count}} pedidos",
     "newOrder": "Nuevo pedido",
@@ -3023,6 +3031,7 @@
   },
   "checkout": {
     "salesPaused": "Los pedidos en línea no están disponibles temporalmente. Póngase en contacto con nosotros para realizar su pedido.",
+    "priceChanged": "El precio de un artículo de su carrito se ha actualizado. Actualice su carrito e inténtelo de nuevo.",
     "shipStandard": "Envío estándar",
     "shipStandardEta": "3-5 días laborables",
     "shipExpress": "Entrega rápida",
@@ -3033,7 +3042,7 @@
     "secureNote": "Pago cifrado SSL de 256 bits y conforme con PCI-DSS mediante Stripe",
     "processing": "Procesando...",
     "payNow": "Pagar de forma segura",
-    "defaultCountry": "Turquía",
+    "defaultCountry": "Alemania",
     "loginRequired": "Debe iniciar sesión para realizar el pago.",
     "notesDelivery": "Entrega",
     "notesPhone": "Tel.",
@@ -3070,7 +3079,7 @@
     "summary": "Resumen del pedido",
     "subtotal": "Subtotal",
     "shippingLabel": "Envío",
-    "vat": "IVA (20 %)",
+    "vat": "IVA (19 %)",
     "total": "Total",
     "agreeCancellation": "He leído la política de desistimiento",
     "agreePrivacy": "He leído la política de privacidad",

@@ -111,7 +111,7 @@ function PaymentForm({ amount, onPaid }: { amount: number; onPaid: () => void })
       >
         {submitting
           ? <><Loader2 size={18} className="animate-spin" /> {t('checkout.processing', 'İşleniyor...')}</>
-          : <><Lock size={16} /> {`${t('checkout.payNow', 'Güvenli Öde')} · ${amount.toLocaleString('tr-TR')} €`}</>}
+          : <><Lock size={16} /> {`${t('checkout.payNow', 'Güvenli Öde')} · ${amount.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`}</>}
       </button>
     </form>
   );
@@ -125,12 +125,12 @@ export default function CheckoutPage() {
   const getTotalItems = useCartStore((s) => s.getTotalItems);
   const clearCart = useCartStore((s) => s.clearCart);
   const user = useAuthStore((s) => s.user);
-  const createOrder = useOrderStore((s) => s.createOrder);
+  const createCheckoutOrder = useOrderStore((s) => s.createCheckoutOrder);
 
   const [step, setStep] = useState<Step>(1);
   const [contact, setContact] = useState<ContactForm>({
     email: user?.email || '', firstName: '', lastName: '', phone: '',
-    company: user?.company || '', address: '', city: '', postal: '', country: t('checkout.defaultCountry', 'Türkiye'),
+    company: user?.company || '', address: '', city: '', postal: '', country: t('checkout.defaultCountry', 'Deutschland'),
   });
   const [shipping, setShipping] = useState<string>('standard');
 
@@ -140,12 +140,17 @@ export default function CheckoutPage() {
   const [preparing, setPreparing] = useState(false);
   const [prepareError, setPrepareError] = useState('');
   const [paid, setPaid] = useState(false);
+  /** Stripe'ın gerçekten çekeceği tutar (sunucudan). */
+  const [chargeAmount, setChargeAmount] = useState<number | null>(null);
   const preparedRef = useRef(false);
 
   const subtotal = getTotal();
   const shippingCost = SHIPPING_OPTIONS.find((o) => o.id === shipping)?.price ?? 0;
-  const tax = Math.round(subtotal * 0.2);
-  const total = subtotal + shippingCost + tax;
+  // Önizleme — bağlayıcı tutarı sunucu hesaplar (create_gastro_order): %19 MwSt., kargo matraha dahil.
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const tax = round2((subtotal + shippingCost) * 0.19);
+  const total = round2(subtotal + shippingCost + tax);
+  const fmtEur = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const canNext1 =
     contact.email && contact.firstName && contact.lastName && contact.phone &&
@@ -182,24 +187,34 @@ export default function CheckoutPage() {
         `${t('checkout.notesShipping', 'Kargo')}: ${shipOpt ? t(shipOpt.labelKey) : shipping}`,
       ].filter(Boolean).join(' | ');
 
-      // total_price stays the goods subtotal (app convention; VAT + shipping
-      // shown separately). The Stripe charge below uses the grand total.
-      const order = await createOrder(orderItems, subtotal, getTotalItems(), notes);
+      // Tutarı SUNUCU hesaplar: fiyat doğrulanır, kargo + %19 KDV eklenir.
+      // total_price net ürün toplamı olarak kalır (uygulama kuralı).
+      const { order, errorCode } = await createCheckoutOrder(orderItems, shipping, {
+        firstName: contact.firstName,
+        lastName: contact.lastName,
+        company: contact.company,
+        email: contact.email,
+        phone: contact.phone,
+        address: contact.address,
+        postal: contact.postal,
+        city: contact.city,
+        country: contact.country,
+      }, notes);
       if (!order) {
         setPrepareError(
-          useOrderStore.getState().error ||
-          t('checkout.orderFailed', 'Sipariş oluşturulamadı. Lütfen tekrar deneyin.'),
+          errorCode === 'sales_paused'
+            ? t('checkout.salesPaused', 'Online sipariş geçici olarak kapalıdır. Siparişiniz için lütfen bizimle iletişime geçin.')
+            : errorCode === 'price_mismatch'
+              ? t('checkout.priceChanged', 'Sepetinizdeki bir ürünün fiyatı güncellendi. Lütfen sepetinizi yenileyip tekrar deneyin.')
+              : t('checkout.orderFailed', 'Sipariş oluşturulamadı. Lütfen tekrar deneyin.'),
         );
         preparedRef.current = false;
         return;
       }
       setOrderNumber(order.order_number);
 
-      const { client_secret } = await createPaymentIntent({
-        order_id: order.id,
-        amount: total,
-        currency: 'eur',
-      });
+      const { client_secret, amount } = await createPaymentIntent({ order_id: order.id });
+      setChargeAmount(typeof amount === 'number' ? amount : null);
       setClientSecret(client_secret);
     } catch (err) {
       setPrepareError((err as Error).message || t('checkout.payInitFailed', 'Ödeme başlatılamadı.'));
@@ -453,7 +468,7 @@ export default function CheckoutPage() {
                   {/* Live Stripe Payment Element */}
                   {user && !preparing && elementsOptions && (
                     <Elements stripe={stripePromise} options={elementsOptions}>
-                      <PaymentForm amount={total} onPaid={handlePaid} />
+                      <PaymentForm amount={chargeAmount ?? total} onPaid={handlePaid} />
                     </Elements>
                   )}
                 </motion.div>
@@ -505,12 +520,12 @@ export default function CheckoutPage() {
                 ))}
               </div>
               <div className="border-t border-slate-100 mt-4 pt-4 space-y-2 text-sm">
-                <Row label={t('checkout.subtotal', 'Ara Toplam')} value={`${subtotal.toLocaleString('tr-TR')} €`} />
-                <Row label={t('checkout.shippingLabel', 'Kargo')} value={shippingCost === 0 ? t('checkout.free', 'Ücretsiz') : `${shippingCost} €`} />
-                <Row label={t('checkout.vat', 'KDV (%20)')} value={`${tax.toLocaleString('tr-TR')} €`} />
+                <Row label={t('checkout.subtotal', 'Ara Toplam')} value={`${fmtEur(subtotal)} €`} />
+                <Row label={t('checkout.shippingLabel', 'Kargo')} value={shippingCost === 0 ? t('checkout.free', 'Ücretsiz') : `${fmtEur(shippingCost)} €`} />
+                <Row label={t('checkout.vat', 'KDV (%19)')} value={`${fmtEur(tax)} €`} />
                 <div className="pt-2 mt-2 border-t border-slate-100 flex justify-between">
                   <span className="font-bold text-slate-900">{t('checkout.total', 'Toplam')}</span>
-                  <span className="font-black text-lg text-slate-900">{total.toLocaleString('tr-TR')} €</span>
+                  <span className="font-black text-lg text-slate-900">{fmtEur(chargeAmount ?? total)} €</span>
                 </div>
               </div>
             </div>

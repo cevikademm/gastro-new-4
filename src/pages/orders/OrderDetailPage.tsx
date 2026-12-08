@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useOrderStore, type OrderItem } from '../../stores/orderStore';
+import { useOrderStore, orderTotals, type OrderItem } from '../../stores/orderStore';
 import { useEquipmentStore } from '../../stores/equipmentStore';
 import {
   Package, ArrowLeft, Clock, CheckCircle, Truck, PackageCheck, XCircle, Euro
@@ -129,15 +129,21 @@ export default function OrderDetailPage() {
         <div className="flex flex-col gap-3 max-w-sm ml-auto">
           <div className="flex justify-between text-sm text-on-surface-variant">
             <span>{t('orders.subtotalWithCount', { count: order.total_items })}</span>
-            <span className="font-mono">{formatPrice(order.total_price)}</span>
+            <span className="font-mono">{formatPrice(orderTotals(order).net)}</span>
           </div>
+          {orderTotals(order).shipping > 0 && (
+            <div className="flex justify-between text-sm text-on-surface-variant">
+              <span>{t('checkout.shippingLabel', 'Kargo')}</span>
+              <span className="font-mono">{formatPrice(orderTotals(order).shipping)}</span>
+            </div>
+          )}
           <div className="flex justify-between text-sm text-on-surface-variant">
             <span>{t('orders.vatPercent', { percent: 19 })}</span>
-            <span className="font-mono">{formatPrice(order.total_price * 0.19)}</span>
+            <span className="font-mono">{formatPrice(orderTotals(order).tax)}</span>
           </div>
           <div className="border-t border-outline-variant/20 pt-3 flex justify-between font-headline font-black text-lg text-primary">
             <span>{t('orders.grandTotal')}</span>
-            <span>{formatPrice(order.total_price * 1.19)}</span>
+            <span>{formatPrice(orderTotals(order).gross)}</span>
           </div>
         </div>
       </div>

@@ -24,6 +24,48 @@ export interface Order {
   shipping_address: string;
   created_at: string;
   updated_at: string;
+  /** Sunucunun hesapladığı tutarlar (053 migration). Eski siparişlerde yok/0. */
+  subtotal?: number | null;
+  tax?: number | null;
+  shipping_cost?: number | null;
+  shipping_method?: string | null;
+  priced_by_server?: boolean | null;
+  payment_status?: string | null;
+  payment_method?: string | null;
+}
+
+/** Kasadan gelen teslimat bilgisi — create_gastro_order RPC'sine gider. */
+export interface CheckoutAddress {
+  firstName: string;
+  lastName: string;
+  company?: string;
+  email?: string;
+  phone: string;
+  address: string;
+  postal: string;
+  city: string;
+  country: string;
+}
+
+export type CheckoutOrderError = 'sales_paused' | 'price_mismatch' | 'not_authenticated' | 'invalid' | 'unknown';
+
+/**
+ * Siparişin gösterilecek tutarları. Sunucu fiyatladıysa saklanan değerler,
+ * eski siparişlerde uygulama kuralı (total_price = net, %19 KDV, kargo yok).
+ */
+export function orderTotals(o: Pick<Order, 'total_price' | 'subtotal' | 'tax' | 'shipping_cost' | 'priced_by_server'>): {
+  net: number; shipping: number; tax: number; gross: number;
+} {
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  if (o.priced_by_server) {
+    const net = Number(o.subtotal ?? o.total_price) || 0;
+    const shipping = Number(o.shipping_cost) || 0;
+    const tax = Number(o.tax) || 0;
+    return { net, shipping, tax, gross: r2(net + shipping + tax) };
+  }
+  const net = Number(o.total_price) || 0;
+  const tax = r2(net * 0.19);
+  return { net, shipping: 0, tax, gross: r2(net + tax) };
 }
 
 interface OrderState {
@@ -32,6 +74,13 @@ interface OrderState {
   error: string | null;
   fetchOrders: () => Promise<void>;
   createOrder: (items: OrderItem[], totalPrice: number, totalItems: number, notes?: string) => Promise<Order | null>;
+  /**
+   * Kasa siparişi — tutarı SUNUCU hesaplar (fiyat doğrulama + kargo + %19 KDV).
+   * Ödeme yalnız bu yolla oluşan siparişe açılır. Hata kodu `errorCode`'da döner.
+   */
+  createCheckoutOrder: (
+    items: OrderItem[], shippingMethod: string, address: CheckoutAddress, notes?: string,
+  ) => Promise<{ order: Order | null; errorCode?: CheckoutOrderError }>;
   deleteOrder: (id: string) => Promise<boolean>;
   getOrderById: (id: string) => Order | undefined;
   /** Oturum kapanınca çağrılır — paylaşılan cihazda başka kullanıcının
@@ -162,6 +211,45 @@ export const useOrderStore = create<OrderState>()(
         set((state) => ({ orders: [localOrder, ...state.orders], error: null }));
         try { void sendOrderWhatsapp(localOrder); } catch { /* bildirim hatası yutulur */ }
         return localOrder;
+      },
+
+      createCheckoutOrder: async (items, shippingMethod, address, notes = '') => {
+        if (!supabase) return { order: null, errorCode: 'unknown' };
+        try {
+          const { data, error } = await supabase.rpc('create_gastro_order', {
+            p_items: items.map((i) => ({
+              product_id: i.product_id,
+              name: i.name,
+              quantity: i.quantity,
+              price: i.price,
+              image: i.image || '',
+              category: i.category || '',
+              brand: i.brand || '',
+            })),
+            p_shipping_method: shippingMethod,
+            p_shipping_address: address,
+            p_notes: notes,
+          });
+          if (error || !data) {
+            const msg = error?.message || '';
+            const errorCode: CheckoutOrderError =
+              msg.includes('sales_paused') ? 'sales_paused'
+              : msg.includes('price_mismatch') ? 'price_mismatch'
+              : msg.includes('not_authenticated') ? 'not_authenticated'
+              : msg.includes('invalid_') ? 'invalid'
+              : 'unknown';
+            console.warn('create_gastro_order failed:', msg);
+            return { order: null, errorCode };
+          }
+          const order = data as Order;
+          set((state) => ({ orders: [order, ...state.orders], error: null }));
+          // Ekibe WhatsApp bildirimi (fire-and-forget) — siparişi ASLA bloke etmez.
+          try { void sendOrderWhatsapp(order); } catch { /* bildirim hatası yutulur */ }
+          return { order };
+        } catch (err) {
+          console.warn('create_gastro_order error:', err);
+          return { order: null, errorCode: 'unknown' };
+        }
       },
 
       deleteOrder: async (id) => {

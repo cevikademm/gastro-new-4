@@ -1726,6 +1726,14 @@
     "vatNote": "KDV ve nakliye sonraki adımda."
   },
   "orders": {
+    "pay": {
+      "paid": "Plătită",
+      "pending": "Plată în așteptare",
+      "processing": "Plată în procesare",
+      "failed": "Plată eșuată",
+      "refunded": "Rambursată",
+      "unpaidWarning": "Această comandă nu a fost plătită. Verificați plata înainte de expediere."
+    },
     "myOrders": "Comenzile mele",
     "orderCount": "{{count}} comenzi",
     "newOrder": "Comandă nouă",
@@ -2463,6 +2471,7 @@
   },
   "checkout": {
     "salesPaused": "Comenzile online sunt temporar indisponibile. Vă rugăm să ne contactați pentru comanda dumneavoastră.",
+    "priceChanged": "Prețul unui produs din coș a fost actualizat. Vă rugăm să reîmprospătați coșul și să încercați din nou.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
@@ -2473,7 +2482,7 @@
     "secureNote": "Stripe ile 256-bit SSL şifreli, PCI-DSS uyumlu ödeme",
     "processing": "İşleniyor...",
     "payNow": "Güvenli Öde",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Germania",
     "loginRequired": "Ödeme yapmak için giriş yapmalısınız.",
     "notesDelivery": "Teslimat",
     "notesPhone": "Tel",
@@ -2510,7 +2519,7 @@
     "summary": "Sipariş Özeti",
     "subtotal": "Ara Toplam",
     "shippingLabel": "Kargo",
-    "vat": "KDV (%20)",
+    "vat": "TVA (19%)",
     "total": "Toplam",
     "agreeCancellation": "Ich habe die Widerrufsbelehrung zur Kenntnis genommen",
     "agreePrivacy": "Ich habe die Datenschutzerklärung zur Kenntnis genommen",

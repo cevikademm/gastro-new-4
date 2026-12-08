@@ -7,6 +7,7 @@ import {
   Box, StickyNote, ChevronDown, X, Loader2, MessageCircle, FileText, Check,
 } from 'lucide-react';
 import { useAdminStore, type AdminOrder, type AdminOrderStatus } from '../../stores/adminStore';
+import { orderTotals } from '../../stores/orderStore';
 import { sendOrderWhatsapp } from '../../lib/orderWhatsapp';
 import { downloadOrderPdf } from '../../lib/orderPdf';
 
@@ -26,6 +27,17 @@ const statusLabel = (s: AdminOrderStatus) => i18n.t(`orders.status.${s}`);
 function fmtMoney(n: number) {
   return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(n || 0);
 }
+
+/** Ödeme durumu rozeti — ödenmemiş sipariş kargolanmasın diye listede ve detayda gösterilir. */
+const PAY_META: Record<string, { key: string; fallback: string; cls: string }> = {
+  paid:               { key: 'orders.pay.paid',       fallback: 'Ödendi',          cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  processing:         { key: 'orders.pay.processing', fallback: 'Ödeme işleniyor', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+  failed:             { key: 'orders.pay.failed',     fallback: 'Ödeme başarısız', cls: 'bg-red-50 text-red-700 border-red-200' },
+  refunded:           { key: 'orders.pay.refunded',   fallback: 'İade edildi',     cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+  partially_refunded: { key: 'orders.pay.refunded',   fallback: 'İade edildi',     cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+  pending:            { key: 'orders.pay.pending',    fallback: 'Ödeme bekliyor',  cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+};
+const payMeta = (s: string | null | undefined) => PAY_META[s || 'pending'] || PAY_META.pending;
 
 function fmtDate(s: string) {
   return new Date(s).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
@@ -165,6 +177,11 @@ export default function AdminOrdersPage() {
                         <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold border ${meta.cls}`}>
                           <Icon size={12} /> {statusLabel(o.status)}
                         </span>
+                        <div className="mt-1">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${payMeta(o.payment_status).cls}`}>
+                            {t(payMeta(o.payment_status).key, payMeta(o.payment_status).fallback)}
+                          </span>
+                        </div>
                       </td>
                       <td className="px-4 py-3 text-right font-bold text-on-surface">{fmtMoney(o.total_price)}</td>
                       <td className="px-4 py-3 text-xs text-on-surface-variant">{fmtDate(o.created_at)}</td>
@@ -250,6 +267,22 @@ function OrderDetailDrawer({
         </div>
 
         <div className="p-5 space-y-6">
+          {/* Payment */}
+          <section>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${payMeta(order.payment_status).cls}`}>
+                {t(payMeta(order.payment_status).key, payMeta(order.payment_status).fallback)}
+              </span>
+              {order.payment_method && <span className="text-xs text-on-surface-variant">{order.payment_method}</span>}
+              {order.paid_at && <span className="text-xs text-on-surface-variant">{fmtDate(order.paid_at)}</span>}
+            </div>
+            {order.payment_status !== 'paid' && order.status !== 'cancelled' && (
+              <div className="mt-2 bg-amber-50 text-amber-800 border border-amber-200 rounded-xl px-3 py-2 text-xs" role="status">
+                {t('orders.pay.unpaidWarning', 'Bu siparişin ödemesi alınmadı. Kargolamadan önce ödemeyi kontrol edin.')}
+              </div>
+            )}
+          </section>
+
           {/* Customer */}
           <section>
             <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">{t('orders.customer')}</h3>
@@ -275,9 +308,23 @@ function OrderDetailDrawer({
                   <div className="font-bold text-on-surface">{fmtMoney(it.price * it.quantity)}</div>
                 </div>
               ))}
+              <div className="p-3 flex justify-between text-sm text-on-surface-variant">
+                <span>{t('common.subtotal')}</span>
+                <span>{fmtMoney(orderTotals(order).net)}</span>
+              </div>
+              {orderTotals(order).shipping > 0 && (
+                <div className="p-3 flex justify-between text-sm text-on-surface-variant">
+                  <span>{t('checkout.shippingLabel', 'Kargo')}</span>
+                  <span>{fmtMoney(orderTotals(order).shipping)}</span>
+                </div>
+              )}
+              <div className="p-3 flex justify-between text-sm text-on-surface-variant">
+                <span>{t('common.vat')} (19%)</span>
+                <span>{fmtMoney(orderTotals(order).tax)}</span>
+              </div>
               <div className="p-3 flex justify-between font-black text-on-surface">
                 <span>{t('common.total')}</span>
-                <span>{fmtMoney(order.total_price)}</span>
+                <span>{fmtMoney(orderTotals(order).gross)}</span>
               </div>
             </div>
           </section>

@@ -1726,6 +1726,14 @@
     "vatNote": "KDV ve nakliye sonraki adımda."
   },
   "orders": {
+    "pay": {
+      "paid": "Πληρώθηκε",
+      "pending": "Αναμονή πληρωμής",
+      "processing": "Πληρωμή σε επεξεργασία",
+      "failed": "Η πληρωμή απέτυχε",
+      "refunded": "Επιστράφηκε",
+      "unpaidWarning": "Αυτή η παραγγελία δεν έχει πληρωθεί. Ελέγξτε την πληρωμή πριν από την αποστολή."
+    },
     "myOrders": "Οι παραγγελίες μου",
     "orderCount": "{{count}} παραγγελίες",
     "newOrder": "Νέα παραγγελία",
@@ -2463,6 +2471,7 @@
   },
   "checkout": {
     "salesPaused": "Οι ηλεκτρονικές παραγγελίες δεν είναι προσωρινά διαθέσιμες. Επικοινωνήστε μαζί μας για την παραγγελία σας.",
+    "priceChanged": "Η τιμή ενός προϊόντος στο καλάθι σας ενημερώθηκε. Ανανεώστε το καλάθι σας και δοκιμάστε ξανά.",
     "shipStandard": "Standart Kargo",
     "shipStandardEta": "3-5 iş günü",
     "shipExpress": "Hızlı Teslimat",
@@ -2473,7 +2482,7 @@
     "secureNote": "Stripe ile 256-bit SSL şifreli, PCI-DSS uyumlu ödeme",
     "processing": "İşleniyor...",
     "payNow": "Güvenli Öde",
-    "defaultCountry": "Türkiye",
+    "defaultCountry": "Γερμανία",
     "loginRequired": "Ödeme yapmak için giriş yapmalısınız.",
     "notesDelivery": "Teslimat",
     "notesPhone": "Tel",
@@ -2510,7 +2519,7 @@
     "summary": "Sipariş Özeti",
     "subtotal": "Ara Toplam",
     "shippingLabel": "Kargo",
-    "vat": "KDV (%20)",
+    "vat": "ΦΠΑ (19%)",
     "total": "Toplam",
     "agreeCancellation": "Ich habe die Widerrufsbelehrung zur Kenntnis genommen",
     "agreePrivacy": "Ich habe die Datenschutzerklärung zur Kenntnis genommen",
